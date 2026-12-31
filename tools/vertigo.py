@@ -1,0 +1,37 @@
+"""Vertigo: classificação à mão das granadas do CS2-annotations (MIT), na ordem do arquivo.
+(id, lado, área, alvo, nome no jogo, de onde, essencial, movimento, técnica, onde ficar, onde mirar)"""
+J="pule e solte (botão esquerdo)"; L="botão esquerdo"; M="esquerdo + direito juntos"; R="botão direito"
+P="Parado"; G="No ponto marcado no radar"; C="Encoste no canto"; X="Copie a posição no treino: ela já trava a mira certa"
+V=[
+("smoke-short","t","A","Short","Short","Base TR",1,P,J,G,X),
+("smoke-connector","t","A","Liga","Connector","Rampa A",0,P,M,G,X),
+("smoke-headshot","t","A","Headshot","Headshot","Rampa A",1,P,J,G,X),
+("smoke-left-site","t","A","Esquerda do bomb","Left of site","Rampa A",1,P,J,G,X),
+("smoke-ramp-waterfall","ct","A","Topo da rampa","Ramp (waterfall)","Fundo do bomb A",1,P,L,G,X),
+("smoke-guardian","t","Mid","Guardian","Guardian","Meio (lado TR)",0,P,L,G,X),
+("smoke-ct-spawn","t","Mid","Base CT","CT Spawn","Meio (lado TR)",0,P,L,G,"Na dobra (ruga)"),
+("smoke-center-mid","t","Mid","Centro do meio","Center of mid","Meio (lado TR)",0,"Corra pra frente",L,G,"Solte logo antes de cair"),
+("smoke-right-electric","t","B","Elétrica (direita)","Right electric","Escada B",1,P,L,G,"Ponta esquerda da presilha do cabo de aço"),
+("smoke-left-electric","t","B","Elétrica (esquerda)","Left electric","Escada B",1,P,L,G,"Ponta direita da presilha do cabo de aço"),
+("molotov-quad","t","B","Quad","Quad","Escada B",1,P,L,G,"Parafuso de cima, à direita"),
+("molotov-headshot-b","t","B","Headshot B","Headshot","Escada B",0,P,L,G,"Entre o cone e a viga, um pouco acima do compensado"),
+("flash-b-entry","t","B","Entrada do B","B entry","Embaixo da escada B",1,"Agachado",L,"Agache na viga de metal","Alinhe a mira com o lado direito da janela"),
+("molotov-danger","t","B","Danger","Danger","Escada B",0,"Agachado",L,"Agache no ponto marcado","Abaixo do 2º parafuso, contando da direita"),
+("smoke-bottom-ramp","ct","A","Pé da rampa A","Bottom of A ramp","Perto da liga",1,"Corra até o ponto e solte",L,"Corra em direção ao ponto marcado","A granada bate na viga; aceita bastante erro"),
+("smoke-connector-a","t","A","Liga pro A","Connector to A","Pé da rampa A",0,"Um passo e pulo",J,G,"Embaixo da viga de metal, no 3º rejunte"),
+("smoke-connector-short","t","A","Liga pro short","Connector to short","Pé da rampa A",0,P,L,C,"Embaixo do \"V\" mais à esquerda da viga"),
+("he-mid","ct","Mid","Meio","Mid","Perto da base CT",1,P,J,C,"Botão de madeira"),
+("flash-lamp","ct","Mid","Meio (flash da lâmpada)","Lamp flash","Meio (lado CT)",0,P,L,G,X),
+("flash-b","ct","B","Bomb B","B flash","Entre o meio e o B",0,P,L,C,"Lado esquerdo do cadeado do soldado"),
+("smoke-mid","t","Mid","Meio","Mid","Meio (lado TR)",0,"Correndo",J,G,"Suporte do gesso"),
+("molotov-headshot-a","t","A","Headshot A","Headshot","Lado TR, atrás da rampa A",1,"Segure W durante o pulo",J,C,"Borda de cima do bloco de concreto"),
+("smoke-b-cross","t","B","Cruzamento B","B cross","Base TR",1,P,J,C,"Canto superior direito do drywall"),
+("smoke-retake-b","ct","B","Escada B (retake)","Retake smoke B","Base CT",1,P,L,C,"Entre a viga de metal e a estrutura de aço"),
+("flash-ramp-low","ct","A","Rampa A (por baixo)","Flash ramp","Andar de baixo",0,P,M,"Encoste no canto, do lado do drywall","Meio da ventilação"),
+("flash-ramp-top","ct","A","Rampa A (de cima)","Flash ramp","Topo da rampa A",1,P,R,"Fique na beirada do bloco de concreto","Um pouco à direita do tijolo de cima"),
+("molotov-short","t","A","Short","Short","Perto do elevador",0,P,L,"Suba na grade","Meio da moldura da janela, embaixo da barra de aço do meio"),
+("smoke-elevator","t","A","Elevador","Elevator","Lado TR do short",0,P,M,"Encoste no canto, à esquerda da caixa","Onde os 2 fios se encontram, em cima à direita"),
+("smoke-retake-ramp","ct","A","Rampa A (retake)","Ramp (retake)","Atrás do bomb A",1,P,L,C,"Entre a cabine do guindaste e a viga de metal"),
+("molotov-catwalk","ct","B","Passarela B","Catwalk","Base CT",0,P,J,C,"Meio do número 6"),
+("molotov-default-b","ct","B","Default B","Default B site","Base CT",1,"Segure W durante o pulo",J,C,"Quina da sombra"),
+]
