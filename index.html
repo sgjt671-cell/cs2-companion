@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Granadas CS2</title>
 <style>
@@ -21,6 +21,7 @@ nav{display:flex;gap:6px;padding:8px 12px;align-items:center;background:#12171a}
 #mapas{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
 #mapas button{flex:1 0 auto;font:600 22px BC,sans-serif;min-height:50px;background:none;color:var(--mut)}
 #mapas button[aria-pressed=true]{background:var(--ac);color:#14181a}
+#acoes{display:flex;gap:6px;flex:none}
 .bar{display:flex;gap:14px;padding:8px 12px;align-items:center;overflow-x:auto;scrollbar-width:none;flex:none}
 .seg{display:flex;gap:4px;flex:none}
 .seg button[aria-pressed=true]{background:var(--ink);color:#14181a}
@@ -66,20 +67,54 @@ dialog[open]{display:flex;flex-direction:column;gap:10px}
 input{font:16px B,sans-serif;min-height:44px;background:var(--p);color:var(--ink);border:1px solid var(--p2);border-radius:8px;padding:0 12px}
 pre{background:#0c0f11;border-radius:8px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:0;user-select:all}
 .linha{display:flex;gap:8px;align-items:center}
-@media(max-width:820px),(orientation:portrait){
+@media(min-width:701px) and (max-width:820px) and (min-height:481px),(min-width:701px) and (orientation:portrait){
  body{overflow:auto;height:auto}main{display:flex;flex-direction:column-reverse}#lista,#det{overflow:visible}
  .midia{flex:none;aspect-ratio:16/9;min-height:0}.radar{flex:none;aspect-ratio:1}
  nav{flex-wrap:wrap}#mapas{flex-basis:100%}.fn{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.pas{grid-template-columns:minmax(0,1fr)}.cab h2{font-size:26px}.call{font-size:23px}}
 @media(max-height:640px) and (min-width:821px){nav{padding:4px 12px}.bar{padding:6px 12px}.cab h2{font-size:26px}.midia{min-height:200px}.pas li{font-size:16px;padding:8px 10px}}
+/* Celular (em pé ou deitado): a lista ocupa a tela e a granada abre por cima */
+@media(max-width:700px),(max-height:480px){
+ body{height:100dvh;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+ nav{display:contents}
+ #mapas{flex:none;padding:6px 10px;background:#12171a}#mapas{gap:2px}#mapas button{min-height:44px;font-size:19px;padding:0 10px}
+ .bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;padding:6px 10px;overflow:visible}
+ .bar button{min-height:40px;padding:0 11px;font-size:15px}
+ @media(max-width:390px){.bar button{padding:0 8px;font-size:14px}#mapas button{font-size:17px;padding:0 7px}}
+ .bar .seg{overflow-x:auto;scrollbar-width:none}.bar .seg button{flex:none}
+ #area{grid-column:2/4}#tipo{grid-column:1/4;grid-row:2}#qtd{grid-column:1/3}.push{margin:0}
+ #acoes{order:3;background:#12171a;padding:6px 10px calc(6px + env(safe-area-inset-bottom));gap:6px}
+ #modo{flex:1}#acoes button{min-height:48px}#modo button{flex:1}#tela{display:none}
+ main{display:block;padding:0 10px;overflow-y:auto;overscroll-behavior:contain}
+ #lista,#det{overflow:visible;padding-bottom:10px}
+ body[data-vista=r] #lista,body:not([data-vista=r]) #det{display:none}
+ .radar{flex:none;aspect-ratio:1;min-height:0;width:100%;max-height:none}
+ dialog{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));overflow-y:auto}
+ #cfg{width:100vw;height:100dvh;max-height:none}
+ dialog .cab{position:sticky;top:-10px;z-index:2;background:var(--bg);padding:8px 0;align-items:flex-start}
+ .cab h2{font-size:25px}.cab p{font-size:14px}.cab [data-act=pos]{display:none}
+ .midia{flex:none;aspect-ratio:16/9;min-height:0;margin:0 -10px;border-radius:0}
+ .ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.ctl button{padding:0 4px;font-size:14px}
+ .pas{grid-template-columns:minmax(0,1fr)}.pas li{font-size:18px;padding:10px 12px}
+ .call{font-size:23px;padding:12px 14px}.fn{grid-template-columns:minmax(0,1fr)}.fn h3 small{display:inline;margin-left:8px}
+}
+@media(max-width:700px) and (orientation:portrait){
+ .midia.grande{aspect-ratio:auto;inset:0 auto auto 0;margin:0;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}}
+@media(max-height:480px) and (orientation:landscape){
+ #mapas button{min-height:38px}.bar{display:flex;overflow-x:auto}.bar .seg{overflow:visible}#acoes button{min-height:40px}
+ #lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .radar{aspect-ratio:auto;height:92vh}
+ #dlg[open]{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-content:start}#dlg .cab,#dlg .av{grid-column:1/3}
+ #dlg .midia,#dlg .radar{grid-row:span 3;margin:0;height:auto;align-self:start}#dlg .ctl{grid-column:2}#dlg .pas{grid-column:2}
+ #dlg .midia.grande{aspect-ratio:auto;width:100vw;height:100dvh;z-index:9}}
 </style></head><body>
 <nav><h1 hidden>Granadas CS2</h1><div id="mapas"></div>
-<div class="seg" id="modo"><button data-v="g">Granadas</button><button data-v="t">Táticas</button></div>
-<button id="tela" title="Tela cheia">Tela cheia</button><button id="abrecfg">Ajustes</button></nav>
+<div id="acoes"><div class="seg" id="modo"><button data-v="g">Granadas</button><button data-v="t">Táticas</button></div>
+<button id="tela" title="Tela cheia">Tela cheia</button><button id="abrecfg">Ajustes</button></div></nav>
 <div class="bar"><div class="seg" id="lado"><button data-v="t">TR</button><button data-v="ct">CT</button></div>
 <div class="seg" id="area"></div><div class="seg" id="tipo"></div><div class="seg" id="qtd"></div>
 <div class="seg push" id="vista"><button data-v="v">Vídeo</button><button data-v="r">Radar</button></div></div>
 <main><div id="lista"></div><div id="det"></div></main>
+<dialog id="tdlg"></dialog>
 <dialog id="dlg"></dialog>
 <dialog id="cfg"><div class="cab"><div><h2>Ajustes</h2></div><button data-fecha>Fechar</button></div>
 <h3>Nomes do time</h3><p style="margin:0;color:var(--mut)">Aparecem nas táticas no lugar da função.</p><div id="nomes" style="display:grid;gap:8px"></div>
@@ -98,6 +133,7 @@ const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem('cs2-'+k))??d}catch
 let S={mapa:'mirage',modo:'g',lado:'t',area:'',tipo:'',qtd:'e',vista:'v',...ler('estado',{})};
 if(!D[S.mapa])S.mapa='mirage';
 let fav=new Set(ler('fav',[])),nomes=ler('nomes',['','','','','']),sel=null,tsel=0,lento=false;
+const FONE=matchMedia('(max-width:700px),(max-height:480px)');
 const M=()=>D[S.mapa],ch=g=>S.mapa+'/'+g.id,ach=id=>M().g.find(g=>g.id===id);
 const bts=(el,itens,v)=>{el.innerHTML=itens.map(([k,n])=>`<button data-v="${esc(k)}" aria-pressed="${k===v}">${esc(n)}</button>`).join('')};
 function filtradas(){
@@ -125,18 +161,18 @@ function ligar(cx){const v=cx.querySelector('video');if(!v)return;v.muted=true;v
  const falha=()=>{msg.hidden=false};
  v.addEventListener('error',falha);const u=v.querySelector('source:last-of-type');u&&u.addEventListener('error',falha);
  v.addEventListener('loadeddata',()=>{msg.hidden=true;v.playbackRate=lento?.5:1})}
-function tatica(t,i){return `<div class="cab"><div><h2>${esc(t.n)}</h2><p>${esc(t.k)} · ${t.s==='t'?'TR':'CT'}${t.pro?` · parecida com a da ${esc(t.pro)}`:''}</p></div></div>
+function tatica(t,fechar){return `<div class="cab"><div><h2>${esc(t.n)}</h2><p>${esc(t.k)} · ${t.s==='t'?'TR':'CT'}${t.pro?` · parecida com a da ${esc(t.pro)}`:''}</p></div>${fechar?'<button data-fecha>Fechar</button>':''}</div>
  <div class="call">“${esc(t.call)}”</div>
  ${t.f.map((f,k)=>`<div class="fn"><h3>${esc(nomes[k]||FUN[k])}${nomes[k]?`<small>${FUN[k]}</small>`:''}</h3><div><p>${esc(f.x)}</p>${f.g.length?`<div class="gr">${f.g.map(id=>{const g=ach(id);return `<button data-abre="${esc(id)}" style="--c:var(--${g.t})"><i></i>${esc(EF[g.t])} ${esc(g.alvo)}</button>`}).join('')}</div>`:''}</div></div>`).join('')}
  <div class="tat"><b>Plano B:</b> ${esc(t.b)}</div>`}
 function desenha(){
- gravar('estado',S);const m=M();document.documentElement.style.setProperty('--ac',m.cor);
+ gravar('estado',S);const m=M();document.body.dataset.vista=S.modo==='g'?S.vista:'';document.documentElement.style.setProperty('--ac',m.cor);
  $('#mapas').innerHTML=Object.entries(D).map(([k,x])=>`<button data-v="${k}" aria-pressed="${k===S.mapa}">${x.nome}</button>`).join('');
  for(const k of['modo','lado','vista'])document.querySelectorAll(`#${k} button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[k]));
  const G=S.modo==='g';for(const k of['area','tipo','qtd','vista'])$('#'+k).hidden=!G;
  if(!G){const l=m.t.map((t,i)=>[t,i]).filter(([t])=>t.s===S.lado);if(!l.some(([,i])=>i===tsel))tsel=l[0][1];
   $('#lista').innerHTML=l.map(([t,i])=>`<button class="it" data-t="${i}" aria-pressed="${i===tsel}" style="--c:var(--ac)"><i></i><span><b>${esc(t.n)}</b><small>${esc(t.k)}</small></span><span></span></button>`).join('');
-  $('#det').innerHTML=tatica(m.t[tsel]);return}
+  $('#det').innerHTML=FONE.matches?'':tatica(m.t[tsel]);return}
  const ar=[...new Set(m.g.filter(g=>g.s===S.lado||g.s==='both').map(g=>g.a))],od=['A','Meio','B','Fora','Rampa'].filter(a=>ar.includes(a));
  if(S.area&&!od.includes(S.area))S.area='';
  bts($('#area'),[['','Tudo'],...od.map(a=>[a,a])],S.area);
@@ -146,6 +182,7 @@ function desenha(){
  $('#lista').innerHTML=l.length?l.map(item).join(''):`<p class="vazio">${S.qtd==='f'?'Nenhuma favorita aqui. Toque em Favoritar numa granada pra ela aparecer nesta lista.':'Nenhuma essencial com esse filtro.'}</p>${S.qtd==='e'?'<button data-completo>Ver o mapa completo</button>':''}`;
  const d=$('#det');
  if(S.vista==='r'){const up=l.filter(g=>!g.low),lo=l.filter(g=>g.low&&g.low===1);d.innerHTML=(l.length?'<p style="margin:0;color:var(--mut)">Círculo cheio: onde a granada cai. Anel: onde você fica. Toque pra abrir.</p>':'')+radar(up,null,0)+(m.low&&lo.length?'<p style="margin:0;color:var(--mut)">Andar de baixo</p>'+radar(lo,null,1):'')}
+ else if(FONE.matches)d.innerHTML='';
  else{d.innerHTML=sel?ficha(sel):'';ligar(d)}
  d.scrollTop=0}
 function abre(id){const g=ach(id),x=$('#dlg');x.dataset.g=id;x.innerHTML=ficha(g,1);if(!x.open)x.showModal();ligar(x)}
@@ -158,8 +195,9 @@ document.addEventListener('click',e=>{
  if(['modo','lado','area','tipo','qtd','vista'].includes(pai)){S[pai]=d.v;desenha();if(pai!=='vista')$('#lista').scrollTop=0;return}
  if(pai==='mapas'){S.mapa=d.v;S.area='';sel=null;tsel=-1;desenha();$('#lista').scrollTop=0;return}
  if(d.g){if(b.matches('.pt')){if(!b.closest('dialog')&&S.vista==='r')abre(d.g);return}
-  sel=ach(d.g);const y=$('#lista').scrollTop;if(S.vista==='r'){abre(d.g);return}desenha();$('#lista').scrollTop=y;if(innerWidth<=820||innerHeight>innerWidth)$('#det').scrollIntoView();return}
- if(d.t){tsel=+d.t;const y=$('#lista').scrollTop;desenha();$('#lista').scrollTop=y;$('#det').scrollTop=0;return}
+  sel=ach(d.g);const y=$('#lista').scrollTop;if(S.vista==='r'||FONE.matches){abre(d.g);return}desenha();$('#lista').scrollTop=y;if(innerWidth<=820||innerHeight>innerWidth)$('#det').scrollIntoView();return}
+ if(d.t){tsel=+d.t;if(FONE.matches){const x=$('#tdlg');x.innerHTML=tatica(M().t[tsel],1);x.showModal();x.scrollTop=0;return}
+  const y=$('#lista').scrollTop;desenha();$('#lista').scrollTop=y;$('#det').scrollTop=0;return}
  if('completo' in d){S.qtd='t';desenha();return}
  if(d.abre)return abre(d.abre);
  if('fecha' in d)return b.closest('dialog').close();
@@ -180,6 +218,7 @@ $('#abrecfg').onclick=()=>{$('#nomes').innerHTML=FUN.map((f,i)=>`<label for="n${
 $('#nomes').addEventListener('input',e=>{nomes[+e.target.id[1]]=e.target.value.trim();gravar('nomes',nomes)});
 $('#cfg').addEventListener('close',()=>{if(S.modo==='t')desenha()});
 $('#tela').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})};
+FONE.addEventListener('change',desenha);if(!document.documentElement.requestFullscreen)$('#tela').hidden=true;
 // Mantém a tela do tablet acesa enquanto o site estiver aberto (precisa de https)
 let trava;const acende=async()=>{try{if(!document.hidden&&(!trava||trava.released))trava=await navigator.wakeLock?.request('screen')}catch{}};
 document.addEventListener('visibilitychange',acende);document.addEventListener('pointerdown',acende);acende();
