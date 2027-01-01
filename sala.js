@@ -36,15 +36,17 @@ function exemploRede(){
 
 /* ---------- Entrar, criar e sair ---------- */
 const novoCodigo=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return[...crypto.getRandomValues(new Uint8Array(6))].map(x=>a[x%32]).join('')};
+// Sem internet o Firebase espera pra sempre; aqui desiste depois de 12 segundos
+const prazo=p=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('demorou')),12000))]);
 async function entra(c,{criar=false,exemplo=false}={}){
  const nome=ler('nome','');if(!nome||entrando)return;entrando=true;erroSala='';mostra();
  try{
-  const rd=exemplo?exemploRede():await firebaseRede(),ja=criar||exemplo?null:await rd.le(c);
+  const rd=exemplo?exemploRede():await prazo(firebaseRede()),ja=criar||exemplo?null:await prazo(rd.le(c));
   if(!criar&&!exemplo&&!ja)throw new Error('nao-achei');
   const ts=ja?.jogadores?.[rd.uid]?.ts||Date.now();
   rede=rd;eu=rd.uid;codigo=c;
-  await rd.poe('jogadores/'+eu,{nome,on:true,ts:exemplo?1:ts},c);
-  if(criar||exemplo)await rd.poe('igl',eu,c);
+  await prazo(rd.poe('jogadores/'+eu,{nome,on:true,ts:exemplo?1:ts},c));
+  if(criar||exemplo)await prazo(rd.poe('igl',eu,c));
   if(!exemplo)gravar('sala',c);
   rd.abre(c,nome,ts,chegou,on=>{if(ligado!==on){ligado=on;if(sala)pinta()}});
  }catch(e){rede=null;codigo=null;console.warn(e);
@@ -94,7 +96,7 @@ function cartaoSala(){
  <label style="display:grid;gap:6px">Seu nome<input id="nm" maxlength="16" autocomplete="off" value="${esc(nome)}"></label>
  ${!tem?'<p class="mut">A sala com o seu time ainda não está ligada. Enquanto isso, teste com um time de exemplo.</p>':convite?'<button class="forte" data-s="entrar">Entrar</button><button data-s="semconvite">Usar outra sala</button>':
  '<button class="forte" data-s="criar">Criar sala</button><div class="linha"><input id="cd" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Código" aria-label="Código da sala" style="flex:1"><button data-s="entrar">Entrar</button></div>'}
- <button data-s="exemplo">Testar com time de exemplo</button></div>`}
+ ${erroSala&&!convite&&ler('sala',null)?`<button data-s="denovo">Tentar a sala ${esc(ler('sala',''))} de novo</button>`:''}<button data-s="exemplo">Testar com time de exemplo</button></div>`}
 const meus=r=>FUN.map((_,k)=>k).filter(k=>r.f?.['f'+k]===eu);
 const P={
  inicio(){const nome=ler('nome',''),h=hist(),feitas=ESS.filter(g=>sei.has(ch(g))).length;
@@ -172,6 +174,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   case'criar':case'entrar':case'exemplo':{const n=$('#nm').value.trim();if(!n){erroSala='Coloque o seu nome primeiro.';mostra();return $('#nm').focus()}gravar('nome',n.slice(0,16));
    if(d.s==='exemplo')return entra('EXEMPLO',{exemplo:true});if(d.s==='criar')return entra(novoCodigo(),{criar:true});
    const c=(convite||$('#cd').value).trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{6}$/.test(c)){erroSala='O código tem 6 letras e números.';return mostra()}await entra(c);if(sala||rede)convite=null;return}
+  case'denovo':return entra(ler('sala',''));
   case'semconvite':convite=null;erroSala='';return mostra();
   case'link':{const u=location.origin+location.pathname+'?sala='+codigo;if(navigator.share&&FONE.matches)return navigator.share({title:'Sala de CS2',url:u}).catch(()=>{});return copia(u,b)}
   case'igl':return poe('igl',eu);
