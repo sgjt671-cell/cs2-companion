@@ -34,8 +34,8 @@ function limpaTat(o,id){if(!o||!D[o.m])return null;
 const texto=t=>JSON.stringify({m:t.m,s:t.s,k:t.k,n:t.n,call:t.call,b:t.b,f:t.f});
 const deTexto=(j,id)=>{try{return limpaTat(JSON.parse(j),id)}catch{return null}};
 const minhas=m=>Object.entries(meu).filter(([,v])=>v.j).sort((a,b)=>b[1].ts-a[1].ts).map(([id,v])=>deTexto(v.j,id)).filter(t=>t&&(!m||t.m===m));
-const tatsDe=m=>[...minhas(m),...D[m].t];
-const tat=(m,id)=>D[m]?.t.find(t=>t.id===id)||minhas(m).find(t=>t.id===id);
+const tatsDe=m=>[...minhas(m),...doTime(m),...D[m].t];
+const tat=(m,id)=>D[m]?.t.find(t=>t.id===id)||minhas(m).find(t=>t.id===id)||doTime(m).find(t=>t.id===id);
 const tatR=r=>r.t?deTexto(r.t,r.tat):tat(r.mapa,r.tat);
 const sorteia=(n,a)=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>a[x%a.length]).join('');
 function guarda(id,j){meu[id]={j,ts:Date.now()};gravar('minhas',meu);if(!livro){livro=sorteia(20,'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789');gravar('livro',livro)}
@@ -44,8 +44,8 @@ async function ligaLivro(){if(!livro||refLivro||!window.FIREBASE_CONFIG)return;c
  try{await ligaFb();if(refLivro||livro!==k)return;const ref=refLivro=fb.db.ref('livros/'+k);
   ref.on('value',s=>{nuvem=true;const v=s.val()||{};let mudou=false;
    for(const id of new Set([...Object.keys(v),...Object.keys(meu)])){const a=v[id],b=meu[id];
-    if(a&&(!b||a.ts>b.ts)){meu[id]=a;mudou=true}else if(b&&(!a||b.ts>a.ts))ref.child(id).set(b).catch(()=>{})}
-   if(mudou){gravar('minhas',meu);if(['taticas','escolha'].includes(tela))fica()}
+    if(a&&/^m-[a-z0-9]{8}$/.test(id)&&typeof a.j==='string'&&(!b||a.ts>b.ts)){meu[id]=a;mudou=true}else if(b&&(!a||b.ts>a.ts))ref.child(id).set(b).catch(()=>{})}
+   if(mudou){gravar('minhas',meu);registra();publica();if(['taticas','escolha','plano','granadas'].includes(tela)&&!document.querySelector('dialog[open]'))fica()}
    if($('#cfg').open)pintaAjustes()},e=>{console.warn(e);nuvem=false;refLivro=null})
  }catch(e){console.warn(e)}}
 
@@ -71,7 +71,7 @@ async function firebaseRede(){
   fecha(){sai?.cancel();con?.off();ref?.off();ref=null}}}
 function exemploRede(){
  const c=[0,1,2,3,4].filter(x=>x!==minhaCor);
- let d={jogadores:Object.fromEntries(['Bia','Rafa','Teco','Ju'].map((n,i)=>['x'+i,{nome:n,cor:c[i],on:true,ts:i+2}])),hist:{}},cb;const avisa=()=>cb?.(structuredClone(d));
+ let d={jogadores:Object.fromEntries(['Bia','Rafa','Teco','Ju'].map((n,i)=>['x'+i,{nome:n,cor:c[i],on:true,ts:i+2}])),hist:{},treino:Object.fromEntries([0,1,2,3].map(i=>['x'+i,{s:ESS.filter((_,n)=>(n*7+i*3)%5>i%3).map(g=>g.id).join(' ')}]))},cb;const avisa=()=>cb?.(structuredClone(d));
  const por=(p,v)=>{const k=p.split('/'),u=k.pop();let o=d;for(const x of k)o=o[x]??={};v===null?delete o[u]:o[u]=v};
  return{uid:'eu',exemplo:true,le:async()=>d,
   abre(c,nome,ts,f,on){cb=f;on(true);avisa()},poe:async(p,v)=>{por(p,v);avisa()},
@@ -102,19 +102,19 @@ async function entra(c,{criar=false,exemplo=false}={}){
   if(e.message==='nao-achei')gravar('sala',null);
   erroSala=e.message==='nao-achei'?ERROS.nao:negado(e)?ERROS.regras:ERROS.net}
  entrando=false;if(!sala)mostra()}
-function larga(msg){rede?.fecha();rede=null;sala=null;codigo=null;ligado=false;E={mapa:null,lado:null,tat:null,f:{}};modo='';gravar('sala',null);if(msg)aviso(msg);ir('inicio')}
-async function sair(){const r=rede,i=souIGL();r.fecha();try{if(i)await r.poe('igl',null);await r.poe('jogadores/'+eu,null)}catch{}larga()}
+function larga(msg){rede?.fecha();rede=null;sala=null;codigo=null;ligado=false;E={mapa:null,lado:null,tat:null,f:{}};modo='';registra();ultTr=ultPl='';gravar('sala',null);if(msg)aviso(msg);ir('inicio')}
+async function sair(){const r=rede,i=souIGL();r.fecha();try{if(i)await r.poe('igl',null);await r.poe('treino/'+eu,null).catch(()=>{});await r.poe('jogadores/'+eu,null)}catch{}larga()}
 function chegou(v){
  if(!rede)return;if(!v?.jogadores?.[eu])return sala?larga('Você saiu da sala.'):undefined;
  const antes=sala,r0=ativa(antes),j0=antes?.jogo;sala=v;const r1=ativa(),j1=jogo();
- if(j1)S.mapa=j1.mapa;
- if(j1&&(!j0||j0.ts!==j1.ts)){E={mapa:j1.mapa,lado:null,tat:null,f:{}};S.area='A';sel=null;tsel='';andar=null;verTudo=false}
+ if(j1)S.mapa=j1.mapa;const gn=registra();publica();
+ if(j1&&(!j0||j0.ts!==j1.ts)){E={mapa:j1.mapa,lado:null,tat:null,f:{}};S.area='A';sel=null;tsel='';andar=null;verTudo=todasT=false}
  if(r1&&r1.n!==r0?.n){gsel=0;fechaDlg();const m=meus(r1),t=tatR(r1);
   momento({cor:corDe(eu),peq:m.length?`${nomeDe(eu)}, você é`:`${nomeDe(eu)}, você está sem função`,gde:m.length?m.map(k=>FUN[k]).join(' + '):t?.n||'Nova tática',som:'tatica'});return ir('round')}
  if(!antes)return ir('time');
  if(j1&&j0?.ts!==j1.ts){fechaDlg();momento({cor:D[j1.mapa].cor,gde:D[j1.mapa].nome,radar:j1.mapa});return ir('time')}
  if(r0&&!r1){fechaDlg();const h=v.hist?.['r'+r0.n];if(h){const[g,n]=placar(partida());momento({cor:h.g?'#8fd18a':'#ff8a5c',gde:h.g?'GANHAMOS':'PERDEMOS',fim:`${g} x ${n-g}`})}else aviso('O IGL cancelou a tática.');return ir('time')}
- pinta()}
+ if(gn&&tela==='granadas'&&!document.querySelector('dialog[open]'))return fica();pinta()}
 function mudaNome(v){v=v.trim().slice(0,16);if(!v)return;gravar('nome',v);if(rede)rede.poe('jogadores/'+eu+'/nome',v).catch(()=>{});else mostra()}
 function mudaCor(i){if(!CORES[i]||(sala&&ocupadas().includes(i)))return;minhaCor=i;gravar('cor',i);if(rede)rede.poe('jogadores/'+eu+'/cor',i).catch(()=>aviso(ERROS.regras))}
 
@@ -155,9 +155,9 @@ const fica=()=>{const y=$p.scrollTop;mostra();$p.scrollTop=y};
 function salvaTat(){R.n=R.n.trim();if(!R.n){aviso('Dê um nome pra tática.');$('#rn').focus();return}
  if(!R.f.some(f=>f.x.trim()||f.g.length)){aviso('Escreva o que pelo menos uma função faz.');$p.querySelector('textarea').focus();return}
  const id=R.id||'m-'+sorteia(8,'abcdefghijkmnpqrstuvwxyz23456789'),t=limpaTat({...R,call:R.call.trim()||R.n},id);guarda(id,texto(t));
- S.mapa=t.m;S.lado=t.s;E.lado=t.s;tsel=id;R=null;gR();aviso('Tática salva.');ir(podeUsar()?'escolha':'taticas')}
+ S.mapa=t.m;S.lado=t.s;E.lado=t.s;tsel=id;R=null;gR();publica();aviso('Tática salva.');ir(podeUsar()?'escolha':'taticas')}
 let pg={k:0,t:'',a:''};
-function pintaPega(){const x=$('#pega'),l=D[R.m].g.filter(g=>(g.s===R.s||g.s==='both')&&(!pg.t||g.t===pg.t)&&(!pg.a||g.a===pg.a)).sort((a,b)=>a.velho-b.velho||b.e-a.e||a.alvo.localeCompare(b.alvo)),as=[...new Set(D[R.m].g.filter(g=>g.s===R.s||g.s==='both').map(g=>g.a))],q=R.f[pg.k].g;
+function pintaPega(){const x=$('#pega'),l=D[R.m].g.filter(g=>(g.s===R.s||g.s==='both')&&(!pg.t||g.t===pg.t)&&(!pg.a||g.a===pg.a)).sort((a,b)=>a.velho-b.velho||!!(b.meu||b.dono)-!!(a.meu||a.dono)||b.e-a.e||a.alvo.localeCompare(b.alvo)),as=[...new Set(D[R.m].g.filter(g=>g.s===R.s||g.s==='both').map(g=>g.a))],q=R.f[pg.k].g;
  const y=x.querySelector('.rola')?.scrollTop||0;
  x.innerHTML=`<div class="topo"><div><h1>Granadas: ${FUN[pg.k]}</h1><p class="mu">${q.length} de 4 escolhidas</p></div><button data-fecha class="bt">Pronto</button></div>
  <div class="chips">${[['','Todas'],...Object.entries(TIPO)].map(([k,n])=>`<button data-pt="${k}" aria-pressed="${pg.t===k}">${n}</button>`).join('')}</div>
@@ -208,31 +208,31 @@ Object.assign(P,{
  inicio(){const j=jogo(),m=mapaFixo(),hoje=listaHoje(),r=ativa(),d=destaque();
   const tr=hoje.length?`<section>${H2(m?`Treino no ${D[m].nome}`:'Treino de hoje',`<button class="lk" data-aba="treino">${sabe(hoje)} de ${hoje.length}</button>`)}<div class="t3">${hoje.map(cartao).join('')}</div></section>`:'';
   const ts=(m?tatsDe(m):[...minhas(),...Object.keys(D).map(k=>({...D[k].t.find(t=>t.k==='Exec'&&t.s==='t')||D[k].t[0],m:k}))]).slice(0,3);
-  const tt=`<section>${H2('Táticas',`<button class="lk" data-s="nova">${ic('plus')}Criar tática</button>`)}<div class="lis">${ts.map(t=>cartT(t,m?txtPlacar(naTat(m,t.id)):D[t.m].nome,`data-abret="${esc(t.id)}" data-m="${t.m||m}"`)).join('')}</div></section>`;
+  const tt=`<section>${H2('Táticas',`<button class="lk" data-s="nova">${ic('plus')}Criar tática</button>`)}<div class="lis">${ts.map(t=>cartT(t,m?txtPlacar(naTat(m,t.id)):D[t.m].nome,`data-abret="${esc(t.id)}" data-m="${t.m||m}"`)).join('')}</div>${linkInst()}</section>`;
   const tp=`<div class="tp"><b class="lg">CS2 Companion</b>${botaoEu()}</div>`;
   if(j)return`${tp}${placarGrande(`<button class="bp" data-aba="time">${r?'Ver a tática do round':'Voltar pro time'}</button>`)}<div class="co"><div class="d2">${tr}${tt}</div><section>${H2(`Granadas do ${D[m].nome}`,'<button class="lk" data-aba="mapas">Ver todas</button>')}<div class="t3">${essDe(m).filter(g=>!hoje.includes(g)).slice(0,3).map(cartao).join('')}</div></section></div>`;
   return`${tp}<div class="dh"><div class="hero" data-v>${capa(d)}<div><h1 class="${d.alvo.length>9?'cp2':''}">Smoke<br>${esc(d.alvo)}</h1><p>Granada do dia. ${D[d.m].nome}, de ${esc(d.de)}</p><button class="bt" data-g="${esc(d.id)}" data-m="${d.m}" data-tr>${ic('play')}Treinar agora</button></div></div>
   ${sala?`<div class="tmb">${cincoCores}<h2>Seu time</h2><p class="mu">${souIGL()?'Falta escolher o mapa da partida.':`Esperando ${sala.jogadores[sala.igl]?esc(nomeDe(sala.igl)):'o IGL'} escolher o mapa.`}</p><button class="bt" data-aba="time">Voltar pro time</button></div>`:entrando?entrada():`<div class="tmb">${cincoCores}<h2>Jogar com o time</h2><p class="mu">O IGL manda a tática e cada um recebe a sua função.</p>${erroSala?`<div class="av">${esc(erroSala)}</div>`:''}${window.FIREBASE_CONFIG?'<button class="bt" data-s="modo" data-v="criar">Criar sala</button><button class="b2" data-s="modo" data-v="entrar">Entrar com código</button>':'<button class="bt" data-s="modo" data-v="exemplo">Testar com time de exemplo</button>'}</div>`}</div>
   <div class="co"><section>${H2('Mapas')}<div class="mps">${Object.entries(D).map(([k,x])=>{const e=essDe(k),q=sabe(e);return`<button data-ver="${k}" style="--c:${x.cor}" aria-label="${x.nome}, ${q} de ${e.length} essenciais"><img src="radars/${k}.webp" alt=""><b>${x.nome}</b><em><u style="width:${q/e.length*100}%"></u></em></button>`}).join('')}</div></section><div class="d2">${tr}${tt}</div></div>`},
  treino(){const m=mapaFixo(),l=listaHoje(),todas=essDe(m),n=seguidos(),hj=hojeN(),dw=(new Date().getDay()+6)%7,dias=new Set(ler('dias',[])),prox=l.find(g=>!sei.has(ch(g))),res=l.filter(g=>g!==prox);
-  return topoPag(m?`Treino no ${D[m].nome}`:'Treino','',n?`<span class="mu">${n} ${n===1?'dia':'dias seguidos'}</span>`:'')+`<div class="sem" aria-label="Dias treinados nesta semana">${[...'STQQSSD'].map((x,i)=>`<i class="${dias.has(hj-dw+i)?'f':''}${i===dw?' h':''}">${x}</i>`).join('')}</div>
+  return topoPag(m?`Treino no ${D[m].nome}`:'Treino','',n?`<span class="mu">${n} ${n===1?'dia':'dias seguidos'}</span>`:'')+abasT('treino')+`<div class="sem" aria-label="Dias treinados nesta semana">${[...'STQQSSD'].map((x,i)=>`<i class="${dias.has(hj-dw+i)?'f':''}${i===dw?' h':''}">${x}</i>`).join('')}</div>
   <div class="d2"><div class="col">${prox?`<div class="hero tg">${capa(prox)}<div><h1>${esc(nomeG(prox))}</h1><p>${D[prox.m].nome}, de ${esc(prox.de)}</p><button class="bt" data-g="${esc(prox.id)}" data-m="${prox.m}" data-tr>${ic('play')}Treinar agora</button></div></div>`:`<div class="cx"><h2>${todas.length===sabe(todas)?'Você já acerta todas as essenciais':'Treino de hoje completo'}</h2>${essDe(m).some(g=>!sei.has(ch(g))&&g.v.length)?'<button class="bt" data-s="outras">Treinar mais três</button>':'<p class="mu">As que faltam ainda não têm vídeo. Veja em Mapas.</p>'}</div>`}${res.length?`<div class="t2">${res.map(cartao).join('')}</div>`:''}<p class="mu">Quando acertar no jogo, toque em Já acerto na granada. Os comandos do servidor de treino estão em Ajustes.</p></div>
   <section>${H2('O que você já domina',`<span class="am">${sabe(todas)} de ${todas.length}</span>`)}${(m?Object.entries(TIPO).map(([k,x])=>[x,todas.filter(g=>g.t===k),`var(--${k})`]).filter(x=>x[1].length):Object.entries(D).map(([k,x])=>[x.nome,essDe(k),x.cor])).map(([a,e,c])=>barra(a,[sabe(e),e.length],c)).join('')}</section></div>`},
  time(){if(!sala)return`${modo||convite?topoPag(convite?'Entrar na sala':{criar:'Criar sala',entrar:'Entrar com código',exemplo:'Time de exemplo'}[modo],'').replace('<div class="topo">',`<div class="topo">${convite?'':`<button class="qd" data-s="modo" data-v="" aria-label="Voltar">${ic('chevron-left')}</button>`}`):topoPag('Time')}<div class="est">${entrada()}</div>`;
   const j=jogo();if(!j&&souIGL())return P.partida();const ig=sala.igl&&sala.jogadores[sala.igl],r=ativa(),l=partida(),u=l[l.length-1],ult=ultima(),m=mapaFixo();
-  const acao=`${semNet()}${r?`<button class="voce" data-ir="round" style="--c:${corDe(eu)}">${meus(r).length?`Você é ${esc(meus(r).map(k=>FUN[k]).join(' + '))}`:'Round em andamento'}<br>Voltar pra ${esc(tatR(r)?.n||'tática')}</button>`:''}
-   ${souIGL()?`<button class="bt" data-s="round">Escolher round</button>${ult?`<button class="b2" data-s="repetir">Repetir ${esc(tatR(ult).n)}</button>`:''}`:`<p class="mu">${!j?`Esperando ${ig?esc(nomeDe(sala.igl)):'o IGL'} escolher o mapa.`:ig?`${esc(nomeDe(sala.igl))} é o IGL. A tática aparece aqui sozinha.`:'Ninguém é o IGL ainda.'}</p>${ig?'':'<button class="bt" data-s="igl">Virar IGL</button>'}`}`;
-  const menu=`<div class="mn">${j?noMenu('chart-no-axes-column','Estatísticas','data-ir="numeros"'):''}${noMenu('users','Arrumar time','data-ir="elenco"')}${souIGL()?noMenu('map','Trocar mapa','data-ir="partida"'):''}${u&&souIGL()?noMenu('rotate-ccw',`Último round: marcar como ${u.g?'perdido':'ganho'}`,`data-s="corrige" data-k="${u.k}"`,' '):''}${noMenu('settings','Ajustes','data-s="cfg"')}${noMenu('log-out','Sair da sala','data-s="sair"',' ')}</div>`;
+  const acao=`${semNet()}${avisoRegras()}${r?`<button class="voce" data-ir="round" style="--c:${corDe(eu)}">${meus(r).length?`Você é ${esc(meus(r).map(k=>FUN[k]).join(' + '))}`:'Round em andamento'}<br>Voltar pra ${esc(tatR(r)?.n||'tática')}</button>`:''}
+   ${souIGL()?`<button class="bt" data-s="round">Escolher round</button>${ult?`<button class="b2" data-s="repetir">Repetir ${esc(tatR(ult).n)}</button>`:''}`:`<p class="mu">${!j?`Esperando ${ig?esc(nomeDe(sala.igl)):'o IGL'} escolher o mapa.`:ig?`${esc(nomeDe(sala.igl))} é o IGL. A tática aparece aqui sozinha.`:'Ninguém é o IGL ainda.'}</p>${ig?'':'<button class="bt" data-s="igl">Virar IGL</button>'}`}${cartMotivo()}`;
+  const menu=`<div class="mn">${j?(souIGL()?noMenu('clipboard-list','Plano de jogo','data-ir="plano"'):'')+noMenu('chart-no-axes-column','Estatísticas','data-ir="numeros"'):''}${noMenu('users','Arrumar time','data-ir="elenco"')}${souIGL()?noMenu('map','Trocar mapa','data-ir="partida"'):''}${u&&souIGL()?noMenu('rotate-ccw',`Último round: marcar como ${u.g?'perdido':'ganho'}`,`data-s="corrige" data-k="${u.k}"`,' '):''}${noMenu('settings','Ajustes','data-s="cfg"')}${noMenu('log-out','Sair da sala','data-s="sair"',' ')}</div>`;
   if(!j)return topoPag(rede.exemplo?'Time de exemplo':`Sala <span class="cod">${esc(codigo)}</span>`,'',rede.exemplo?'':'<button class="qd" data-s="link">Mandar link</button>')+`<div class="col">${pintaGente()}${acao}${menu}</div>`;
-  const hoje=listaHoje().filter(g=>!sei.has(ch(g))),rv=(hoje.length?hoje:essDe(m)).slice(0,3);
-  return`${placarGrande()}<div class="co"><div class="d2"><div class="col">${pintaGente()}${acao}${menu}</div><section>${H2(`Pra rever no ${D[m].nome}`)}<div class="lis">${rv.map(g=>linha(g)).join('')}</div></section></div></div>`},
+  const pt=parte(eu,foco(m)).filter(g=>!sei.has(ch(g))),hoje=pt.length?pt:listaHoje().filter(g=>!sei.has(ch(g))),rv=(hoje.length?hoje:essDe(m)).slice(0,3);
+  return`${placarGrande()}<div class="co"><div class="d2"><div class="col">${pintaGente()}${acao}${menu}</div><section>${H2(pt.length?'Sua parte pra treinar':`Pra rever no ${D[m].nome}`,'<button class="lk" data-ir="treinotime">Treino do time</button>')}<div class="lis">${rv.map(g=>linha(g)).join('')}</div></section></div></div>`},
  elenco(){if(!sala)return P.time();return topoPag('Arrumar time','time')+`<div class="d2"><div class="cx lst">${gente().map(j=>`<div class="ln"><i class="avt" style="--c:${corDe(j.id)}">${inicial(j.nome)}</i><b>${esc(j.nome)} <small>${j.id===sala.igl?'IGL':j.on?'na sala':'saiu'}</small></b>${souIGL()&&j.id!==eu?`<button class="qd" data-s="tirar" data-u="${esc(j.id)}">Tirar</button>`:''}</div>`).join('')}</div>
   <div class="cx"><h2>Sua cor</h2>${cores(ocupadas())}${souIGL()?'<p class="mu">Pra passar o comando, a outra pessoa toca em Virar IGL nesta mesma tela.</p>':'<button class="b2" data-s="igl">Virar IGL</button>'}</div></div>`},
  partida(){if(!souIGL())return P.time();const j=jogo(),t='Qual mapa vai ser jogado?';
   return topoPag(t,j?'time':'',j?'':'<button class="qd" data-s="sair">Sair da sala</button>')+(j?'<p class="mu">Escolher um mapa começa outra partida: o placar volta pra 0 x 0. Os rounds antigos continuam nas estatísticas.</p>':'')+`<div class="mapoes">${Object.entries(D).map(([k,x])=>`<button data-mapao="${k}" style="--c:${x.cor}"><img src="radars/${k}.webp" alt=""><b>${x.nome}</b><span>${txtPlacar(placar(hist().filter(h=>h.mapa===k)))||tatsDe(k).length+' táticas'}</span></button>`).join('')}</div>`},
  escolha(){if(!podeUsar())return P.time();const m=E.mapa=mapaFixo();E.lado||=partida().slice(-1)[0]?.lado||'t';
-  const mi=minhas(m).filter(t=>t.s===E.lado),it=t=>cartT(t,txtPlacar(naTat(m,t.id)),`data-usar="${esc(t.id)}"`);
-  return topoPag('Escolher round','time',`<span class="ld esc">${['t','ct'].map(l=>`<button data-lado="${l}" aria-pressed="${E.lado===l}">${LADO[l]}</button>`).join('')}</span>`)+`<div class="l2">${mi.map(it).join('')}${D[m].t.filter(t=>t.s===E.lado).map(it).join('')}</div><button class="b2" data-s="nova">${ic('plus')}Criar tática</button>`},
+  const mi=minhas(m).filter(t=>t.s===E.lado),it=t=>cartT(t,txtPlacar(naTat(m,t.id)),`data-usar="${esc(t.id)}"`),pl=listaPlano(m,E.lado);S.lado=E.lado;
+  return topoPag('Escolher round','time',`<span class="ld esc">${['t','ct'].map(l=>`<button data-lado="${l}" aria-pressed="${E.lado===l}">${LADO[l]}</button>`).join('')}</span>`)+(pl?pl+'<div class="seg2"><button class="b2" data-e="todast">Ver todas</button><button class="b2" data-ir="plano">Mudar o plano</button></div>':`<div class="l2">${mi.map(it).join('')}${D[m].t.filter(t=>t.s===E.lado).map(it).join('')}</div><div class="seg2"><button class="b2" data-s="nova">${ic('plus')}Criar tática</button>${todasT?'<button class="b2" data-e="todast">Ver só o plano</button>':'<button class="b2" data-ir="plano">Plano de jogo</button>'}</div>`)},
  escala(){if(!podeUsar()||!E.tat||!tat(E.mapa,E.tat))return P.time();const t=tat(E.mapa,E.tat),pr=problemas();
   return topoPag(esc(t.n),'escolha')+`<p class="mu">${LADO[E.lado]}, ${esc(t.k)}. Toque no nome de quem faz cada função.</p>${pr.length?`<div class="av">${pr.map(esc).join('<br>')}</div>`:''}
   <div class="l2">${t.f.map((f,k)=>`<div class="fx"><div class="fh"><div><h3>${FUN[k]}</h3><p>${esc(f.x)||SEMTXT}</p></div><span class="ng">${f.g.map(id=>gran1(id,E.mapa)).join('')}</span></div>
@@ -250,7 +250,7 @@ Object.assign(P,{
   if(!h.length)return tt+`<div class="cx"><p>${sala?'Ainda não tem round marcado. Depois de cada tática, o IGL toca em Ganhamos ou Perdemos, e a conta aparece aqui.':'Entre numa sala pra ver os rounds do time.'}</p></div>`;
   const[g,n]=placar(h),mp=Object.keys(D).map(k=>[D[k].nome,placar(h.filter(x=>x.mapa===k)),D[k].cor]).filter(x=>x[1][1]),ld=[['TR','t'],['CT','ct']].map(([a,k])=>[a,placar(h.filter(x=>x.lado===k)),`var(--${k==='t'?'tr':'ct'})`]).filter(x=>x[1][1]);
   const ts=[...new Set(h.map(x=>x.mapa+'|'+x.tat))].map(k=>{const[q,i]=k.split('|');return[h.filter(x=>x.tat===i).slice(-1)[0].nome||tat(q,i)?.n||'Tática apagada',D[q]?.nome||q,naTat(q,i)]}).sort((a,b)=>b[2][1]-a[2][1]||b[2][0]-a[2][0]);
-  return tt+`<div class="cheio"><div class="gran">${g} de ${n}</div><b>rounds ganhos${m?` no ${D[m].nome}`:''} com tática mandada pela sala</b></div><div class="d2"><div class="cx"><h2>Por lado</h2>${ld.map(x=>barra(...x)).join('')}${m?'':`<h2>Por mapa</h2>${mp.map(x=>barra(...x)).join('')}`}</div>
+  return tt+`<div class="cheio"><div class="gran">${g} de ${n}</div><b>rounds ganhos${m?` no ${D[m].nome}`:''} com tática mandada pela sala</b></div><div class="d2"><div class="cx"><h2>Por lado</h2>${ld.map(x=>barra(...x)).join('')}${m?'':`<h2>Por mapa</h2>${mp.map(x=>barra(...x)).join('')}`}</div>${cartMotivos(h)}
   <div class="cx"><h2>Por tática</h2><div class="lst">${ts.map(([a,q,[x,y]])=>`<div class="ln"><b>${esc(a)}${m?'':` <small>${esc(q)}</small>`}</b><span>${x} de ${y}</span></div>`).join('')}</div></div></div>`}
 });
 let chaveG='';
@@ -268,27 +268,28 @@ function pintaRound(){const r=ativa(),t=r&&tatR(r);if(!t||!$('#voce'))return;
 function rodape(){const r=ativa();let h='';
  if(tela==='escala'&&podeUsar()&&E.tat)h=`<button class="bt" data-s="mandar" ${Object.keys(E.f).length?'':'disabled'}>Mandar pro time</button>`;
  if(tela==='editar')h='<button class="bt" data-s="salvar">Salvar tática</button>';
+ if(tela==='granada')h='<button class="bt" data-e="salvag">Salvar granada</button>';
  if(tela==='round'&&r)h=souIGL()?`<button class="g" data-s="ganhou">Ganhamos</button><button class="p" data-s="perdeu">Perdemos</button><button data-s="planob" aria-pressed="${!!r.b}">${r.b?'Cancelar plano B':'Plano B'}</button>`:sala.ok?.[eu]===r.n?'':'<button class="bt" data-s="entendi">Entendi</button>';
  if($r._h!==h){$r._h=h;$r.innerHTML=h}}
 function pinta(){ // chegou coisa nova da rede
  if(tela==='round'&&$('#voce')&&ativa()){pintaRound();rodape();return}
- if(['granadas','taticas','mapas','treino','editar'].includes(tela)){pintaNav();return}
+ if(['granadas','taticas','mapas','treino','editar','granada'].includes(tela)||$('#pega').open){pintaNav();return}
  if($p.contains(document.activeElement)&&document.activeElement.matches('input,textarea'))return;
  fica()}
-const ABA={inicio:'inicio',mapas:'mapas',granadas:'mapas',taticas:'mapas',editar:'mapas',treino:'treino'};
+const ABA={inicio:'inicio',mapas:'mapas',granadas:'mapas',taticas:'mapas',editar:'mapas',granada:'mapas',treino:'treino',treinotime:'treino'};
 const botaoEu=()=>{const n=ler('nome','');return`<button class="eu" data-s="cfg" aria-label="Ajustes" style="--c:${CORES[minhaCor][0]}">${n?inicial(n):ic('settings')}</button>`};
-function pintaNav(){const a=ABA[tela]||'time',h=`<b class="lg">CS2 Companion</b><div class="ab">${[['inicio','house','Início'],['mapas','map','Mapas'],['treino','crosshair','Treino'],['time','users','Time']].map(([k,i,t])=>`<button data-aba="${k}" ${k===a?'aria-current="page"':''} class="${k==='time'&&ativa()?'vivo':''}">${ic(i)}${t}</button>`).join('')}</div>${botaoEu()}`,x=$('#nav');if(x._h!==h){x._h=h;x.innerHTML=h}}
+function pintaNav(){const a=tela==='plano'&&!mapaFixo()?'mapas':ABA[tela]||'time',h=`<b class="lg">CS2 Companion</b><div class="ab">${[['inicio','house','Início'],['mapas','map','Mapas'],['treino','crosshair','Treino'],['time','users','Time']].map(([k,i,t])=>`<button data-aba="${k}" ${k===a?'aria-current="page"':''} class="${k==='time'&&ativa()?'vivo':''}">${ic(i)}${t}</button>`).join('')}</div>${botaoEu()}`,x=$('#nav');if(x._h!==h){x._h=h;x.innerHTML=h}}
 function mostra(){
  const h=location.hash.slice(1);tela=P[h]?h:'inicio';if(tela==='mapas'&&mapaFixo())tela='granadas';
- const mp=mapaFixo(),doMapa=['granadas','taticas'].includes(tela),c=doMapa?D[S.mapa].cor:mp&&tela!=='editar'?D[mp].cor:tela==='editar'&&R?D[R.m].cor:COR;
- document.body.className=`t-${tela}${mp||doMapa?' fixo':''}${doMapa?' mapa':''}${['round','escala','escolha','editar'].includes(tela)?' foco':''}`;document.documentElement.style.setProperty('--ac',c);
+ const mp=mapaFixo(),doMapa=['granadas','taticas'].includes(tela),c=doMapa?D[S.mapa].cor:tela==='plano'?D[mp||S.mapa].cor:tela==='granada'&&G?D[G.m].cor:mp&&tela!=='editar'?D[mp].cor:tela==='editar'&&R?D[R.m].cor:COR;
+ document.body.className=`t-${tela}${mp||doMapa?' fixo':''}${doMapa?' mapa':''}${['round','escala','escolha','editar','granada'].includes(tela)?' foco':''}`;document.documentElement.style.setProperty('--ac',c);
  $p.innerHTML=`<div class="pg">${P[tela]()}</div>`;if(tela==='round')pintaRound();if(doMapa)pintaMapa();if(tela==='inicio')ligaHeroi();rodape();pintaNav()}
 addEventListener('hashchange',()=>{fechaDlg();mostra();$p.scrollTop=0});
 
 /* ---------- Ajustes ---------- */
-function abreCfg(){$('#meunome').value=ler('nome','');pintaAjustes();$('#nomes').innerHTML=FUN.map((f,i)=>`<label for="n${i}">${f}<input id="n${i}" value="${esc(nomes[i])}" maxlength="16" autocomplete="off"></label>`).join('');$('#cfg').showModal()}
+function abreCfg(){$('#meunome').value=ler('nome','');pintaAjustes();pintaInst();$('#nomes').innerHTML=FUN.map((f,i)=>`<label for="n${i}">${f}<input id="n${i}" value="${esc(nomes[i])}" maxlength="16" autocomplete="off"></label>`).join('');$('#cfg').showModal()}
 function pintaAjustes(){$('#mincor').innerHTML=cores(sala?ocupadas():[]);const s=$('#som');s.setAttribute('aria-pressed',som);s.textContent=som?'Som da tática: ligado':'Som da tática: desligado';
- const n=minhas().length;$('#txlivro').textContent=!n?'Você ainda não criou nenhuma. Toque em Criar tática na tela de Táticas.':nuvem?`${n} ${n===1?'tática guardada':'táticas guardadas'} neste aparelho e na nuvem. Abra o link no outro aparelho pra usar lá também. Quem abrir esse link pode editar, então mande só pra você.`:`${n} ${n===1?'tática guardada':'táticas guardadas'} só neste aparelho por enquanto. A cópia na nuvem ainda não conectou.`;$('#lklivro').hidden=!n||!nuvem}
+ const n=minhas().length,ng=meusIds().length;const cont=[n&&`${n} ${n===1?'tática':'táticas'}`,ng&&`${ng} ${ng===1?'granada':'granadas'}`].filter(Boolean).join(' e ');$('#txlivro').textContent=!cont?'Você ainda não criou nenhuma. Use Criar tática em Táticas ou Adicionar granada em Granadas.':nuvem?`${cont} neste aparelho e na nuvem. Abra o link no outro aparelho pra usar lá também. Quem abrir esse link pode editar, então mande só pra você.`:`${cont} só neste aparelho por enquanto. A cópia na nuvem ainda não conectou.`;$('#lklivro').hidden=!cont||!nuvem}
 
 /* ---------- Toques ---------- */
 $p.addEventListener('input',e=>{const k=e.target.dataset.r;if(k&&R){if(k[0]==='x')R.f[+k[1]].x=e.target.value;else R[k]=e.target.value;gR()}
@@ -335,7 +336,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   case'planob':return poe('round/b',!r.b);
   case'cancela':return poe('round/x',true);
   case'ganhou':case'perdeu':return poe('hist/r'+r.n,{mapa:r.mapa,lado:r.lado,tat:r.tat,nome:tatR(r).n.slice(0,40),g:d.s==='ganhou',ts:Date.now()});
-  case'corrige':return poe('hist/r'+d.k+'/g',!sala.hist['r'+d.k].g);
+  case'corrige':motOk=0;return rede.junta({[`hist/r${d.k}/g`]:!sala.hist['r'+d.k].g,[`hist/r${d.k}/m`]:null}).catch(()=>aviso('Não consegui salvar. Confira a internet.'));
   case'tudo':verTudo=!verTudo;return mostra();
   case'nova':if(R?.id||!temRasc()||(mapaFixo()&&R.m!==mapaFixo()))R=vazia();gR();return ir('editar');
   case'editar':case'copiar':{const t=structuredClone(tat(S.mapa,d.id));R={id:d.s==='editar'?t.id:null,m:S.mapa,s:t.s,k:t.k,n:d.s==='editar'?t.n:(t.n+' (minha)').slice(0,40),call:t.call,b:t.b,f:t.f.map(f=>({x:f.x,g:[...f.g]}))};gR();return ir('editar')}
@@ -352,4 +353,4 @@ $('#pega').addEventListener('close',()=>{if(tela==='editar')fica()});
  if(l&&/^[A-Za-z0-9]{20}$/.test(l)){livro=l;gravar('livro',l);aviso('Suas táticas vão aparecer neste aparelho.')}
  if(q){if(/^[A-HJ-NP-Z2-9]{6}$/.test(q))convite=q;else erroSala='Esse link de sala não está certo.'}
  if(q||l)history.replaceState(null,'',location.pathname+(q?'#time':'#taticas'));
- mostra();ligaLivro();const c=convite||ler('sala',null);if(c&&ler('nome','')&&window.FIREBASE_CONFIG)entra(c).then(()=>{if(rede)convite=null})}
+ registra();mostra();ligaLivro();const c=convite||ler('sala',null);if(c&&ler('nome','')&&window.FIREBASE_CONFIG)entra(c).then(()=>{if(rede)convite=null})}

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icone/192.png"><link rel="apple-touch-icon" href="icone/180.png"><meta name="apple-mobile-web-app-title" content="CS2 Time">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#101417">
 <title>CS2 Companion</title>
 <style>
@@ -19,7 +20,7 @@ h1,h2,h3,.lg{font-family:BC,sans-serif;font-weight:600;line-height:1;margin:0}h1
 .bt,.b2,.bp{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:12px;font-size:18px;padding:6px 20px;width:100%}.bt{background:var(--ac);color:#14181a}.b2{background:var(--p2)}.bp{background:#14181a;color:var(--ac);margin-top:14px}.bt:disabled{background:var(--p2);color:var(--mut);cursor:default}
 .bt[data-act=sei][aria-pressed=true]{background:none;color:var(--he);box-shadow:inset 0 0 0 2px var(--he)}
 .qd{background:var(--p2);min-height:46px;min-width:46px;border-radius:12px;padding:0 14px;display:inline-grid;place-items:center;flex:none}.qd:has(>svg){padding:0}
-.lk{color:var(--ac);display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
+.lk{color:var(--ac);display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:48px}
 .topo{display:flex;align-items:center;gap:12px;min-height:46px}.topo>h1,.topo>div{flex:1}.hh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 /* Navegação */
 #nav{display:flex;align-items:center;gap:26px;padding:10px 24px;background:#101417;flex:none}.lg{font-size:26px;margin-right:auto}.ab{display:flex;gap:6px}.ab button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;color:var(--mut);position:relative}.ab .ic{width:20px;height:20px}.ab [aria-current]{color:var(--ac)}.vivo::after{content:'';position:absolute;top:7px;left:28px;width:10px;height:10px;border-radius:50%;background:var(--molotov)}
@@ -70,6 +71,10 @@ input,textarea{font:16px/1.35 B,sans-serif;background:var(--bg);color:var(--ink)
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{min-height:46px;border-radius:10px;padding:0 15px;background:var(--p2);color:var(--ink);display:flex;align-items:center;gap:8px}.chips [aria-pressed=true]{color:#14181a}.seg2{display:flex;gap:8px}.seg2 .b2{font-size:16px;padding:6px 10px}
 #rod{display:flex;gap:8px;padding:10px 24px calc(10px + env(safe-area-inset-bottom));background:#101417}#rod:empty{display:none}#rod button{flex:1;min-height:56px;border-radius:12px;font-size:17px;background:var(--p2)}#rod .bt{background:var(--ac)}#rod .bt:disabled{background:var(--p2)}#rod .g{background:#8fd18a;color:#14181a}#rod .p{background:#ff8a5c;color:#14181a}#rod [aria-pressed=true]{background:var(--ink);color:#14181a}
 #aviso{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#14181a;border-radius:10px;padding:12px 18px;font-weight:600;z-index:20;width:max-content;max-width:90vw;text-align:center}
+.fs>section{align-content:start}.fs .tt{background:var(--p2)}.par .qd:has(.ic){width:46px}.par .tt+.qd{height:88px}.chips.dois button{flex:1;justify-content:center}.marca{height:min(460px,56vh)}.marca svg{cursor:crosshair;touch-action:manipulation}
+.det summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.det:not([open]){gap:0}.mot{box-shadow:inset 0 0 0 2px var(--c)}.mot .chips [aria-pressed=true]{background:var(--c)}.lgo .bm{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 60px}
+.jt{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0}.jt+.jt{border-top:1px solid var(--p2)}.jt small{color:var(--mut);font-size:15px}.jt em{display:block;height:8px;border-radius:4px;background:var(--p2);overflow:hidden;margin:6px 0 4px}.jt u{display:block;height:100%}.jt p{color:var(--mut);font-size:15px;line-height:1.25}.jt>span{color:var(--mut);font-size:15px}
+.vd iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.abrev{text-decoration:none;font-weight:600;margin-top:10px;width:auto}
 /* Janelas */
 dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:18px;width:min(1040px,94vw);max-height:94vh;max-width:none;overflow-y:auto;overscroll-behavior:contain}dialog::backdrop{background:#000b}#dlg .vd:not(.grande){max-height:58vh}#filt,#cfg{width:min(620px,94vw)}#cfg[open],#filt[open]{display:grid;gap:12px}#cfg label{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center}#cfg h3{margin-top:10px}.topo .bt{width:auto}
 #pega{width:min(820px,94vw);height:92vh}#pega[open]{display:flex;flex-direction:column;gap:10px}.rola{overflow-y:auto;flex:1;min-height:0}.par{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.par .qd{height:72px}
@@ -92,6 +97,7 @@ pre{background:#0c0f11;border-radius:10px;padding:12px;white-space:pre-wrap;over
  .lu{display:block;position:relative;border-radius:12px;overflow:hidden;height:128px;flex:none}.lu img{width:100%;height:100%;object-fit:cover}.lu span{position:absolute;left:10px;bottom:10px;background:#0b0e10c7;border-radius:10px;padding:9px 12px;display:flex;gap:8px;align-items:center}dialog .vd:not(.grande) .v5{display:none}
  .fi>.ac,.ta>.ac{order:9;margin:auto 0 0;position:sticky;bottom:0;background:#101417;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:4}.ac .bt{flex:1}.ac .mais>div{top:auto;bottom:62px}
  .ta{gap:0}.ta .gd{order:0;height:214px;min-height:214px;flex:none}.ta .ap{margin-top:6px}.ta .pb{margin-top:6px;margin-bottom:16px}.fu{padding:7px 0}
+ .marca{height:min(330px,70vh)}.fi>.pal>.abrev,.fi>.pal>.mu{margin:10px 16px 0}.chips.dois button{padding:0 8px;gap:5px}
  .rd .pal{margin:0 -16px}.rd .vd:not(.grande){border-radius:0}.rd .sg{margin:0 16px}.rd .mr{height:280px}#rod{padding:10px 16px calc(10px + env(safe-area-inset-bottom));order:2}.seq i{width:16px;height:16px}
 }
 @media(min-width:600px) and (max-width:899px) and (min-height:481px){.mapoes{grid-template-columns:repeat(2,minmax(0,1fr))}.mps{grid-template-columns:repeat(3,minmax(0,1fr))}.pal .vd:not(.grande){max-height:56vh}}
@@ -121,15 +127,17 @@ pre{background:#0c0f11;border-radius:10px;padding:12px;white-space:pre-wrap;over
 <dialog id="cfg"><div class="topo"><h1>Ajustes</h1><button class="bt" data-fecha>Pronto</button></div>
 <h3>Seu nome e cor</h3><p style="margin:0;color:var(--mut)">É como o time vê você na sala. A cor também.</p><input id="meunome" maxlength="16" autocomplete="off" aria-label="Seu nome">
 <div id="mincor"></div><div class="linha"><button class="qd" id="som" data-s="som"></button><button class="qd" id="tela">Tela cheia</button></div>
-<h3>Minhas táticas</h3><p id="txlivro" style="margin:0;color:var(--mut)"></p><div class="linha" id="lklivro"><button class="qd" data-s="livro">Copiar link das minhas táticas</button></div>
+<h3 id="instalar">Ícone na tela inicial</h3><p id="txinst" style="margin:0;color:var(--mut)"></p><div class="linha"><button class="qd" id="btinst" data-e="inst">Colocar na tela inicial</button></div>
+<h3>Minhas táticas e granadas</h3><p id="txlivro" style="margin:0;color:var(--mut)"></p><div class="linha" id="lklivro"><button class="qd" data-s="livro">Copiar meu link</button></div>
 <h3>Nomes por função</h3><p style="margin:0;color:var(--mut)">Pra usar as táticas sem sala: o nome aparece no lugar da função.</p><div id="nomes" style="display:grid;gap:8px"></div>
 <h3>Servidor de treino</h3><p style="margin:0;color:var(--mut)">Abra um jogo privado no CS2 e cole no console. Depois cole a posição que aparece em cada granada.</p>
 <pre id="treino">sv_cheats 1; bot_kick; mp_warmup_end; mp_freezetime 0; mp_roundtime 60; mp_roundtime_defuse 60; mp_buy_anywhere 1; mp_buytime 9999; mp_maxmoney 65535; mp_startmoney 65535; ammo_grenade_limit_total 5; sv_infinite_ammo 1; sv_grenade_trajectory_prac_pipreview 1; mp_restartgame 1</pre>
 <div class="linha"><button class="qd" data-copia="treino">Copiar comandos</button></div>
 <h3>De onde vêm os dados</h3><p style="margin:0;color:var(--mut);font-size:14px">Vídeos e fotos são do CSNADES.gg e do Smokes.fyi e tocam direto de lá. Posições: projeto cs2-lineups (AlekMalakhov) e CS2-annotations (Rene Rebsdorf, licença MIT). Radares: Counter-Strike 2, da Valve. Ícones: Lucide. Projeto pessoal, sem ligação com a Valve.</p></dialog>
-<script src="icones.js?v=ff470a37"></script>
+<script src="icones.js?v=4622126f"></script>
 <script src="dados.js?v=c43e7e3e"></script>
 <script src="config.js?v=69fe6f5b"></script>
-<script src="app.js?v=6916df78"></script>
-<script src="sala.js?v=cfec9abe"></script>
+<script src="app.js?v=8002caba"></script>
+<script src="extras.js?v=1b6ac3a0"></script>
+<script src="sala.js?v=f8915ff4"></script>
 </body></html>

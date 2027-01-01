@@ -96,6 +96,9 @@
             },
             "$x": {
               ".validate": false
+            },
+            "m": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2}(,[a-z]{2}){0,7}$/)"
             }
           }
         },
@@ -113,6 +116,37 @@
           },
           "$x": {
             ".validate": false
+          }
+        },
+        "plano": {
+          ".write": "auth != null && auth.uid == root.child('salas/' + $c + '/igl').val()",
+          ".validate": "newData.hasChildren(['m', 'j', 'ts'])",
+          "m": {
+            ".validate": "newData.isString() && newData.val().length <= 12"
+          },
+          "j": {
+            ".validate": "newData.isString() && newData.val().length <= 30000"
+          },
+          "ts": {
+            ".validate": "newData.isNumber()"
+          },
+          "$x": {
+            ".validate": false
+          }
+        },
+        "treino": {
+          "$u": {
+            ".write": "auth != null && auth.uid == $u",
+            ".validate": "newData.hasChildren(['s'])",
+            "s": {
+              ".validate": "newData.isString() && newData.val().length <= 6000"
+            },
+            "g": {
+              ".validate": "newData.isString() && newData.val().length <= 12000"
+            },
+            "$x": {
+              ".validate": false
+            }
           }
         },
         "$x": {
