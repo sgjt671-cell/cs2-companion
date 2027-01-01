@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Granadas CS2</title>
+<title>CS2 Companion</title>
 <style>
 @font-face{font-family:BC;font-weight:600;src:url(fontes/barlow-condensed-latin-600-normal.woff2)}
 @font-face{font-family:B;font-weight:400;src:url(fontes/barlow-latin-400-normal.woff2)}
@@ -72,6 +72,46 @@ pre{background:#0c0f11;border-radius:8px;padding:12px;white-space:pre-wrap;overf
  .midia{flex:none;aspect-ratio:16/9;min-height:0}.radar{flex:none;aspect-ratio:1}
  nav{flex-wrap:wrap}#mapas{flex-basis:100%}.fn{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:640px) and (min-width:821px){nav{padding:4px 12px}.bar{padding:6px 12px}.cab h2{font-size:26px}.midia{min-height:200px}.pas li{font-size:16px;padding:8px 10px}}
+/* Hub e sala */
+body.app #pag,body.app #rod,body:not(.app) nav,body:not(.app) .bar,body:not(.app) main{display:none}
+#pag{flex:1;overflow-y:auto;min-height:0;outline:0;overscroll-behavior:contain}
+.pg{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:12px;align-content:start}
+.pg>*{min-width:0}.pg h1{font-size:36px}.pg h2{font-size:25px}.pg p{margin:0}.mut{color:var(--mut)}
+.topo{display:flex;align-items:center;gap:8px}.topo h1{flex:1}
+.cx{background:var(--p);border-radius:12px;padding:16px;display:grid;gap:14px;align-content:start}
+.forte{background:var(--ac);color:#14181a;font-size:18px;min-height:54px}.forte:disabled{background:var(--p2);color:var(--mut);cursor:default}
+.cx button:not(.forte):not([aria-pressed=true]),.topo button,#rod button:not(.forte):not(.g):not(.p),.quem button:not([aria-pressed=true]){background:var(--p2)}
+.duas{display:grid;gap:12px}
+.cod{font:600 44px/1 BC,sans-serif;color:var(--ac);letter-spacing:.04em}
+.gente{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.gente div{text-align:center;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.gente i{display:grid;place-items:center;height:54px;border-radius:12px;background:var(--p2);font:600 24px BC,sans-serif;margin-bottom:5px}
+.gente .igl i{background:var(--ac);color:#14181a}.gente .off{opacity:.5}.gente .vaga i{background:none;border:2px dashed #55626a;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tiles button{height:132px;border-radius:12px;padding:14px;text-align:left;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font-weight:400}
+.tiles b{font:600 26px/1.05 BC,sans-serif;position:relative}.tiles span{position:relative}.tiles img{position:absolute;width:210px;right:-40px;top:-46px;opacity:.55}
+.mapoes{display:grid;gap:8px}
+.mapoes button{height:96px;border-radius:14px;position:relative;overflow:hidden;text-align:left;padding:0 18px;color:#14181a;background:var(--c)}
+.mapoes b{font:600 36px/1 BC,sans-serif;display:block;position:relative}.mapoes span{position:relative}
+.mapoes img{position:absolute;right:0;top:50%;height:210%;transform:translateY(-50%);filter:brightness(.45);clip-path:inset(0 0 0 6px)}
+.voce{background:var(--ac);color:#14181a;border-radius:12px;padding:16px;font-weight:600;font-size:18px}.voce h1{font-size:54px}
+.voce.pb{background:#ff8a5c}
+button.voce{text-align:left;display:block;width:100%}
+.quem{display:flex;gap:6px;flex-wrap:wrap}.quem button{flex:1 1 60px;max-height:44px;padding:0 8px;overflow-wrap:anywhere}.quem button[aria-pressed=true],.seg2 button[aria-pressed=true],.gtab button[aria-pressed=true]{background:var(--ink);color:#14181a}
+.fx{background:var(--p);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}.fx .quem{margin-top:auto}.fx h3{font-size:22px}.fx .gr{margin:0}
+.seg2{display:flex;gap:6px}.seg2 button{flex:1}
+.ln{display:flex;gap:10px;align-items:center;padding:9px 0}.ln+.ln{border-top:1px solid var(--p2)}.ln b{flex:1}.ln b small{font-weight:400;font-size:15px;color:var(--mut)}
+.lst{display:grid;gap:0}.lst2{display:grid;gap:6px}
+.gtab{display:flex;gap:6px;flex-wrap:wrap}.gtab button{flex:1}
+.pbar{height:12px;border-radius:6px;background:var(--p2);overflow:hidden}.pbar i{display:block;height:100%;background:var(--ac)}
+.num{display:grid;grid-template-columns:80px minmax(0,1fr) 62px;gap:10px;align-items:center}
+.gran{font:600 54px/1 BC,sans-serif}
+#rod{display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#12171a;max-width:none}#rod:empty{display:none}
+#rod button{flex:1;min-height:54px;font-size:17px}#rod .g{background:#8fd18a;color:#14181a}#rod .p{background:#ff8a5c;color:#14181a}
+.pg .midia{aspect-ratio:16/9;min-height:0;flex:none}.pg .radar{aspect-ratio:16/10;min-height:0}
+#aviso{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#14181a;border-radius:10px;padding:12px 18px;font-weight:600;z-index:20;max-width:90vw;text-align:center}
+@media(min-width:900px){.pg{padding:20px 24px}.duas{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.mapoes{grid-template-columns:repeat(2,minmax(0,1fr))}.mapoes button{height:150px}.tiles button{height:max(170px,31vh)}.gente i{height:72px}.fxs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .duas.rd{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.lst2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fxs{display:grid;gap:12px}
 /* Celular (em pé ou deitado): a lista ocupa a tela e a granada abre por cima */
 @media(max-width:700px),(max-height:480px){
  body{height:100dvh;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
@@ -83,7 +123,7 @@ pre{background:#0c0f11;border-radius:8px;padding:12px;white-space:pre-wrap;overf
  .bar .seg{overflow-x:auto;scrollbar-width:none}.bar .seg button{flex:none}
  #area{grid-column:2/4}#tipo{grid-column:1/4;grid-row:2}#qtd{grid-column:1/3}.push{margin:0}
  #acoes{order:3;background:#12171a;padding:6px 10px calc(6px + env(safe-area-inset-bottom));gap:6px}
- #modo{flex:1}#acoes button{min-height:48px}#modo button{flex:1}#tela{display:none}
+ #modo{flex:1}#acoes button{min-height:48px;padding:0 12px}#modo button{flex:1}#tela{display:none}
  main{display:block;padding:0 10px;overflow-y:auto;overscroll-behavior:contain}
  #lista,#det{overflow:visible;padding-bottom:10px}
  body[data-vista=r] #lista,body:not([data-vista=r]) #det{display:none}
@@ -91,6 +131,7 @@ pre{background:#0c0f11;border-radius:8px;padding:12px;white-space:pre-wrap;overf
  dialog{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));overflow-y:auto}
  #cfg{width:100vw;height:100dvh;max-height:none}
  dialog .cab{position:sticky;top:-10px;z-index:2;background:var(--bg);padding:8px 0;align-items:flex-start}
+ .cab{flex-wrap:wrap}.cab>div{flex:1 1 60%}.cab [data-fecha]{order:1}.cab [data-act=fav],.cab [data-act=sei]{order:2;flex:1 1 40%}
  .cab h2{font-size:25px}.cab p{font-size:14px}.cab [data-act=pos]{display:none}
  .midia{flex:none;aspect-ratio:16/9;min-height:0;margin:0 -10px;border-radius:0}
  .ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.ctl button{padding:0 4px;font-size:14px}
@@ -107,8 +148,9 @@ pre{background:#0c0f11;border-radius:8px;padding:12px;white-space:pre-wrap;overf
  #dlg .midia,#dlg .radar{grid-row:span 3;margin:0;height:auto;align-self:start}#dlg .ctl{grid-column:2}#dlg .pas{grid-column:2}
  #dlg .midia.grande{aspect-ratio:auto;width:100vw;height:100dvh;z-index:9}}
 </style></head><body>
-<nav><h1 hidden>Granadas CS2</h1><div id="mapas"></div>
-<div id="acoes"><div class="seg" id="modo"><button data-v="g">Granadas</button><button data-v="t">Táticas</button></div>
+<div id="pag" tabindex="-1"></div><div id="rod"></div>
+<nav><div id="mapas"></div>
+<div id="acoes"><button data-ir="inicio">Início</button><div class="seg" id="modo"><button data-v="g">Granadas</button><button data-v="t">Táticas</button></div>
 <button id="tela" title="Tela cheia">Tela cheia</button><button id="abrecfg">Ajustes</button></div></nav>
 <div class="bar"><div class="seg" id="lado"><button data-v="t">TR</button><button data-v="ct">CT</button></div>
 <div class="seg" id="area"></div><div class="seg" id="tipo"></div><div class="seg" id="qtd"></div>
@@ -117,111 +159,14 @@ pre{background:#0c0f11;border-radius:8px;padding:12px;white-space:pre-wrap;overf
 <dialog id="tdlg"></dialog>
 <dialog id="dlg"></dialog>
 <dialog id="cfg"><div class="cab"><div><h2>Ajustes</h2></div><button data-fecha>Fechar</button></div>
-<h3>Nomes do time</h3><p style="margin:0;color:var(--mut)">Aparecem nas táticas no lugar da função.</p><div id="nomes" style="display:grid;gap:8px"></div>
+<h3>Seu nome</h3><p style="margin:0;color:var(--mut)">É como o time vê você na sala.</p><input id="meunome" maxlength="16" autocomplete="off" aria-label="Seu nome">
+<h3>Nomes por função</h3><p style="margin:0;color:var(--mut)">Pra usar as táticas sem sala: o nome aparece no lugar da função.</p><div id="nomes" style="display:grid;gap:8px"></div>
 <h3>Servidor de treino</h3><p style="margin:0;color:var(--mut)">Abra um jogo privado no CS2 e cole no console. Depois cole a posição que aparece em cada granada.</p>
 <pre id="treino">sv_cheats 1; bot_kick; mp_warmup_end; mp_freezetime 0; mp_roundtime 60; mp_roundtime_defuse 60; mp_buy_anywhere 1; mp_buytime 9999; mp_maxmoney 65535; mp_startmoney 65535; ammo_grenade_limit_total 5; sv_infinite_ammo 1; sv_grenade_trajectory_prac_pipreview 1; mp_restartgame 1</pre>
 <div class="linha"><button data-copia="treino">Copiar comandos</button></div>
 <h3>De onde vêm os dados</h3><p style="margin:0;color:var(--mut);font-size:14px">Vídeos e fotos são do CSNADES.gg e do Smokes.fyi e tocam direto de lá. Posições: projeto cs2-lineups (AlekMalakhov) e CS2-annotations (Rene Rebsdorf, licença MIT). Radares: Counter-Strike 2, da Valve. Projeto pessoal, sem ligação com a Valve.</p></dialog>
-<script src="dados.js"></script>
-<script>
-{
-const D=window.DADOS,RAD=window.RADARES||{},$=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const TIPO={smoke:'Smoke',flash:'Flash',molotov:'Molotov',he:'HE'},EF={smoke:'Smoke',flash:'Flash',molotov:'Molotov',he:'HE'};
-const FUN=['Entry','Trade','Suporte','Lurker','AWP'],DIF={easy:'fácil',medium:'média',hard:'difícil'};
-const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem('cs2-'+k))??d}catch{return d}},gravar=(k,v)=>{try{localStorage.setItem('cs2-'+k,JSON.stringify(v))}catch{}};
-let S={mapa:'mirage',modo:'g',lado:'t',area:'',tipo:'',qtd:'e',vista:'v',...ler('estado',{})};
-if(!D[S.mapa])S.mapa='mirage';
-let fav=new Set(ler('fav',[])),nomes=ler('nomes',['','','','','']),sel=null,tsel=0,lento=false;
-const FONE=matchMedia('(max-width:700px),(max-height:480px)');
-const M=()=>D[S.mapa],ch=g=>S.mapa+'/'+g.id,ach=id=>M().g.find(g=>g.id===id);
-const bts=(el,itens,v)=>{el.innerHTML=itens.map(([k,n])=>`<button data-v="${esc(k)}" aria-pressed="${k===v}">${esc(n)}</button>`).join('')};
-function filtradas(){
- let l=M().g.filter(g=>(g.s===S.lado||g.s==='both')&&(!S.area||g.a===S.area)&&(!S.tipo||g.t===S.tipo));
- if(S.qtd==='e')l=l.filter(g=>g.e);if(S.qtd==='f')l=l.filter(g=>fav.has(ch(g)));
- const o=['A','Meio','Fora','Rampa','B'];
- return l.sort((a,b)=>a.velho-b.velho||o.indexOf(a.a)-o.indexOf(b.a)||b.e-a.e||Object.keys(TIPO).indexOf(a.t)-Object.keys(TIPO).indexOf(b.t))}
-const item=g=>`<button class="it" data-g="${esc(g.id)}" aria-pressed="${g===sel}" style="--c:var(--${g.t})"><i></i><span><b>${esc(EF[g.t])} ${esc(g.alvo)}</b><small>de ${esc(g.de)} · ${esc(g.a)}</small></span><span class="st">${fav.has(ch(g))?'★':''}</span></button>`;
-function midia(g){
- if(!g.v.length)return radar([g],g,g.low);
- return `<div class="midia" data-toque><video autoplay muted loop playsinline preload="auto">${g.v.map(u=>`<source src="${esc(u)}" type="video/${u.includes('.webm')?'webm':'mp4'}">`).join('')}</video><img class="foto" alt="Foto da mira" hidden><svg class="mira" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v11M20 25v11M4 20h11M25 20h11" stroke="#000" stroke-width="5"/><path d="M20 4v11M20 25v11M4 20h11M25 20h11" stroke="#3dff6e" stroke-width="2.5"/></svg><div class="msg" hidden><b>O vídeo não carregou.</b><span>Confira a internet do tablet ou abra na página original.</span><a href="${esc(g.url)}" target="_blank" rel="noopener">Abrir no ${esc(g.src)}</a><button data-act="denovo">Tentar de novo</button></div></div>
- <div class="ctl">${g.c?[['start','1 Posição'],['aim','2 Mira'],['throw','3 Arremesso'],['result','4 Resultado']].map(([k,n])=>`<button data-seek="${+g.c[k]}">${n}</button>`).join(''):'<button data-seek="0">Do começo</button>'}<button data-act="pausa">Pausar</button><button data-act="lento" aria-pressed="${lento}">Lento 0,5x</button><button data-act="foto" aria-pressed="false">Foto da mira</button><button data-act="ampliar">Ampliar</button></div>`}
-function radar(l,alvo,low){
- const nm=S.mapa+(low?'-lower':''),src=RAD[nm]||`radars/${nm}.webp`,z=alvo?1.5:1;
- const linhas=l.map(g=>{const [x,y]=g.p,[u,v]=g.q;return `<g class="pt" data-g="${esc(g.id)}" style="color:var(--${g.t})"><line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="currentColor" stroke-width="${3*z}" stroke-dasharray="9 7" opacity=".6"/><circle cx="${u}" cy="${v}" r="${alvo?30:17}" fill="currentColor" opacity=".75"/><circle cx="${x}" cy="${y}" r="${alvo?11:9}" fill="#12171a" stroke="currentColor" stroke-width="5"/><circle cx="${u}" cy="${v}" r="34" fill="transparent"/></g>`}).join('');
- return `<div class="radar"><svg viewBox="${M().vb}" role="img" aria-label="Radar de ${esc(M().nome)}"><image href="${src}" width="1024" height="1024"/>${linhas}</svg></div>`}
-function ficha(g,fechar){
- const arr=[g.mov,g.tec].filter(Boolean).join(', ');
- return `<div class="cab"><div><h2>${esc(EF[g.t])} ${esc(g.alvo)}</h2><p>de ${esc(g.de)}${g.alvoEn!==g.alvo||(g.deEn&&g.deEn!==g.de)?` · no jogo: ${esc(g.alvoEn)}${g.deEn?` from ${esc(g.deEn)}`:''}`:''} · ${DIF[g.d]} · ${g.v.length?'':'sem vídeo · '}<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.src)}</a>${g.ano?` ${esc(g.ano)}`:''}</p></div>
- <button data-act="pos" data-id="${esc(g.id)}">Copiar posição</button><button data-act="fav" data-id="${esc(g.id)}" aria-pressed="${fav.has(ch(g))}">${fav.has(ch(g))?'★ Favorita':'☆ Favoritar'}</button>${fechar?'<button data-fecha>Fechar</button>':''}</div>
- ${g.velho?'<div class="av">O mapa mudou nesta área depois do vídeo. Teste no treino antes de usar.</div>':''}
- ${midia(g)}
- <ol class="pas"><li><span>Onde ficar</span>${g.prep?`<em>${esc(g.prep)}</em>`:''}${esc(g.onde)}</li><li><span>Onde mirar</span>${esc(g.mira)}</li><li><span>Como jogar</span>${esc(arr)}${g.det?`<em>${esc(g.det)}</em>`:''}</li></ol>`}
-function ligar(cx){const v=cx.querySelector('video');if(!v)return;v.muted=true;v.playbackRate=lento?.5:1;const msg=cx.querySelector('.msg'); // guarda o aviso deste vídeo, não o do próximo
- const falha=()=>{msg.hidden=false};
- v.addEventListener('error',falha);const u=v.querySelector('source:last-of-type');u&&u.addEventListener('error',falha);
- v.addEventListener('loadeddata',()=>{msg.hidden=true;v.playbackRate=lento?.5:1})}
-function tatica(t,fechar){return `<div class="cab"><div><h2>${esc(t.n)}</h2><p>${esc(t.k)} · ${t.s==='t'?'TR':'CT'}${t.pro?` · parecida com a da ${esc(t.pro)}`:''}</p></div>${fechar?'<button data-fecha>Fechar</button>':''}</div>
- <div class="call">“${esc(t.call)}”</div>
- ${t.f.map((f,k)=>`<div class="fn"><h3>${esc(nomes[k]||FUN[k])}${nomes[k]?`<small>${FUN[k]}</small>`:''}</h3><div><p>${esc(f.x)}</p>${f.g.length?`<div class="gr">${f.g.map(id=>{const g=ach(id);return `<button data-abre="${esc(id)}" style="--c:var(--${g.t})"><i></i>${esc(EF[g.t])} ${esc(g.alvo)}</button>`}).join('')}</div>`:''}</div></div>`).join('')}
- <div class="tat"><b>Plano B:</b> ${esc(t.b)}</div>`}
-function desenha(){
- gravar('estado',S);const m=M();document.body.dataset.vista=S.modo==='g'?S.vista:'';document.documentElement.style.setProperty('--ac',m.cor);
- $('#mapas').innerHTML=Object.entries(D).map(([k,x])=>`<button data-v="${k}" aria-pressed="${k===S.mapa}">${x.nome}</button>`).join('');
- for(const k of['modo','lado','vista'])document.querySelectorAll(`#${k} button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[k]));
- const G=S.modo==='g';for(const k of['area','tipo','qtd','vista'])$('#'+k).hidden=!G;
- if(!G){const l=m.t.map((t,i)=>[t,i]).filter(([t])=>t.s===S.lado);if(!l.some(([,i])=>i===tsel))tsel=l[0][1];
-  $('#lista').innerHTML=l.map(([t,i])=>`<button class="it" data-t="${i}" aria-pressed="${i===tsel}" style="--c:var(--ac)"><i></i><span><b>${esc(t.n)}</b><small>${esc(t.k)}</small></span><span></span></button>`).join('');
-  $('#det').innerHTML=FONE.matches?'':tatica(m.t[tsel]);return}
- const ar=[...new Set(m.g.filter(g=>g.s===S.lado||g.s==='both').map(g=>g.a))],od=['A','Meio','B','Fora','Rampa'].filter(a=>ar.includes(a));
- if(S.area&&!od.includes(S.area))S.area='';
- bts($('#area'),[['','Tudo'],...od.map(a=>[a,a])],S.area);
- bts($('#tipo'),[['','Todas'],...Object.entries(TIPO)],S.tipo);
- bts($('#qtd'),[['e','Essenciais'],['t','Completo'],['f','★']],S.qtd);
- const l=filtradas();if(!l.includes(sel))sel=l[0]||null;
- $('#lista').innerHTML=l.length?l.map(item).join(''):`<p class="vazio">${S.qtd==='f'?'Nenhuma favorita aqui. Toque em Favoritar numa granada pra ela aparecer nesta lista.':'Nenhuma essencial com esse filtro.'}</p>${S.qtd==='e'?'<button data-completo>Ver o mapa completo</button>':''}`;
- const d=$('#det');
- if(S.vista==='r'){const up=l.filter(g=>!g.low),lo=l.filter(g=>g.low&&g.low===1);d.innerHTML=(l.length?'<p style="margin:0;color:var(--mut)">Círculo cheio: onde a granada cai. Anel: onde você fica. Toque pra abrir.</p>':'')+radar(up,null,0)+(m.low&&lo.length?'<p style="margin:0;color:var(--mut)">Andar de baixo</p>'+radar(lo,null,1):'')}
- else if(FONE.matches)d.innerHTML='';
- else{d.innerHTML=sel?ficha(sel):'';ligar(d)}
- d.scrollTop=0}
-function abre(id){const g=ach(id),x=$('#dlg');x.dataset.g=id;x.innerHTML=ficha(g,1);if(!x.open)x.showModal();ligar(x)}
-$('#dlg').addEventListener('close',()=>{$('#dlg').innerHTML=''});
-async function copia(txt,b){const a=b.textContent;try{await navigator.clipboard.writeText(txt);b.textContent='Copiado'}catch{const p=document.createElement('pre');p.textContent=txt;if(b.nextElementSibling?.tagName!=='PRE')b.after(p);b.textContent='Selecione e copie'}setTimeout(()=>b.textContent=a,1800)}
-document.addEventListener('click',e=>{
- const mi=e.target.closest('[data-toque]');if(mi&&!e.target.closest('.msg'))return amplia(mi);
- const b=e.target.closest('button,.pt');if(!b)return;const d=b.dataset,cx=b.closest('dialog')||$('#det'),v=cx.querySelector('video');
- const pai=b.parentElement?.id;
- if(['modo','lado','area','tipo','qtd','vista'].includes(pai)){S[pai]=d.v;desenha();if(pai!=='vista')$('#lista').scrollTop=0;return}
- if(pai==='mapas'){S.mapa=d.v;S.area='';sel=null;tsel=-1;desenha();$('#lista').scrollTop=0;return}
- if(d.g){if(b.matches('.pt')){if(!b.closest('dialog')&&S.vista==='r')abre(d.g);return}
-  sel=ach(d.g);const y=$('#lista').scrollTop;if(S.vista==='r'||FONE.matches){abre(d.g);return}desenha();$('#lista').scrollTop=y;if(innerWidth<=820||innerHeight>innerWidth)$('#det').scrollIntoView();return}
- if(d.t){tsel=+d.t;if(FONE.matches){const x=$('#tdlg');x.innerHTML=tatica(M().t[tsel],1);x.showModal();x.scrollTop=0;return}
-  const y=$('#lista').scrollTop;desenha();$('#lista').scrollTop=y;$('#det').scrollTop=0;return}
- if('completo' in d){S.qtd='t';desenha();return}
- if(d.abre)return abre(d.abre);
- if('fecha' in d)return b.closest('dialog').close();
- if(d.copia)return copia($('#'+d.copia).textContent,b);
- if(d.seek!==undefined&&v){mostraFoto(cx,false);v.currentTime=+d.seek;v.play().catch(()=>{});cx.querySelector('[data-act=pausa]').textContent='Pausar';return}
- if(d.act==='pausa'){if(v.paused){v.play().catch(()=>{});b.textContent='Pausar'}else{v.pause();b.textContent='Tocar'}}
- if(d.act==='lento'){lento=!lento;v.playbackRate=lento?.5:1;b.setAttribute('aria-pressed',lento)}
- if(d.act==='foto')mostraFoto(cx,cx.querySelector('.foto').hidden);
- if(d.act==='ampliar')amplia(cx.querySelector('.midia'));
- if(d.act==='denovo'){cx.querySelector('.msg').hidden=true;v.load();v.play().catch(()=>{})}
- if(d.act==='pos')copia(ach(d.id).pos,b);
- if(d.act==='fav'){const k=S.mapa+'/'+d.id;fav.has(k)?fav.delete(k):fav.add(k);gravar('fav',[...fav]);const on=fav.has(k);b.textContent=on?'★ Favorita':'☆ Favoritar';b.setAttribute('aria-pressed',on);const s=$(`#lista [data-g="${d.id}"] .st`);if(s)s.textContent=on?'★':''}
-});
-// Em tela cheia, tocar de novo no vídeo volta pra ficha
-const amplia=m=>m.classList.toggle('grande');
-function mostraFoto(cx,on){const f=cx.querySelector('.foto');if(!f)return;const g=ach(cx.id==='dlg'?cx.dataset.g:sel.id);if(on&&!f.src)f.src=g.f;f.hidden=!on;cx.querySelector('[data-act=foto]').setAttribute('aria-pressed',on);cx.querySelector('video').style.visibility=on?'hidden':''}
-$('#abrecfg').onclick=()=>{$('#nomes').innerHTML=FUN.map((f,i)=>`<label for="n${i}">${f}<input id="n${i}" value="${esc(nomes[i])}" maxlength="16" autocomplete="off"></label>`).join('');$('#cfg').showModal()};
-$('#nomes').addEventListener('input',e=>{nomes[+e.target.id[1]]=e.target.value.trim();gravar('nomes',nomes)});
-$('#cfg').addEventListener('close',()=>{if(S.modo==='t')desenha()});
-$('#tela').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})};
-FONE.addEventListener('change',desenha);if(!document.documentElement.requestFullscreen)$('#tela').hidden=true;
-// Mantém a tela do tablet acesa enquanto o site estiver aberto (precisa de https)
-let trava;const acende=async()=>{try{if(!document.hidden&&(!trava||trava.released))trava=await navigator.wakeLock?.request('screen')}catch{}};
-document.addEventListener('visibilitychange',acende);document.addEventListener('pointerdown',acende);acende();
-desenha();
-}
-</script></body></html>
+<script src="dados.js?v=c43e7e3e"></script>
+<script src="config.js?v=af76ea17"></script>
+<script src="app.js?v=d06e835d"></script>
+<script src="sala.js?v=ab92dc7d"></script>
+</body></html>

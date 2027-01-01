@@ -318,7 +318,7 @@ T("cache","ct","Pistol","Pistol: segura o bomb","Dois A, um meio, dois B. Joga d
 "Plantaram? Junta no CT e entra com todo mundo.")
 
 # ---------------- VERTIGO
-T("vertigo","t","Pistol","A pela rampa","Pistol A. Smoke no short, flash e sobe a rampa.",[
+T("vertigo","t","Pistol","Rampa A rápida","Pistol A. Smoke no short, flash e sobe a rampa.",[
 ("Compre colete. Primeiro na rampa.",[]),("Compre colete. Troque o Entry.",[]),
 ("Smoke no Short, da base.",["smoke-short"]),
 ("Smoke no Headshot e suba por último.",["smoke-headshot"]),

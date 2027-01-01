@@ -1,11 +1,12 @@
-"""Junta tudo: lê os dados de origem, valida e gera dados.js e granadas-cs2.html (arquivo único).
+"""Junta tudo: lê os dados de origem, valida e gera dados.js.
 Uso: python3 tools/montar.py <pasta com os repositórios de origem>"""
-import base64,collections,json,re,sys
+import collections,hashlib,json,re,sys,unicodedata
 from pathlib import Path
 R=Path(__file__).resolve().parent.parent; sys.path.insert(0,str(R/'tools'))
 from traducao import *; from vertigo import V; from taticas import TT
 src=Path(sys.argv[1]); AL=src/'AlekMalakhov_cs2-lineups/data'
 erros=[]; out={}
+slug=lambda s:re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('-')
 NM={"mirage":"Mirage","inferno":"Inferno","cache":"Cache","vertigo":"Vertigo","nuke":"Nuke","dust2":"Dust 2"}
 def tr(d,s):
     if s not in d: erros.append(f'sem tradução: {s!r}')
@@ -73,18 +74,16 @@ for m,l,tipo,nm,call,f,b,pro in TT:
         z=[x for x in pros if x['id'].startswith(pro)]
         if not z: erros.append(f'{w}: não achei o time {pro}')
         else: z=z[0]; pr=f"{z['team']}: {z['rounds']} rounds, {z['winPct']}% ganhos"
-    tat[m].append(dict(s=l,k=tipo,n=nm,call=call,f=[dict(x=t,g=i) for t,i in f],b=b,pro=pr))
+    if any(t['id']==l+'-'+slug(nm) for t in tat[m]): erros.append(w+': nome repetido')
+    tat[m].append(dict(id=l+'-'+slug(nm),s=l,k=tipo,n=nm,call=call,f=[dict(x=t,g=i) for t,i in f],b=b,pro=pr))
 if erros: print('\n'.join(erros)); sys.exit(1)
 cor=dict(mirage='#e3b04b',inferno='#e2784f',cache='#9cc069',vertigo='#6fb7e6',nuke='#f0cf3c',dust2='#d9a066')
 vb=dict(mirage='64 85 939 857',inferno='56 52 931 911',cache='17 162 963 728',dust2='40 1 948 1018',nuke='36 254 986 542',vertigo='110 130 730 750')
 dados={m:dict(vb=vb[m],nome=NM[m],cor=cor[m],g=out[m],t=tat[m],low=m in('nuke','vertigo')) for m in NM}
 js='window.DADOS='+json.dumps(dados,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';'
 (R/'dados.js').write_text(js)
-b64=lambda p:base64.b64encode(p.read_bytes()).decode()
-h=(R/'index.html').read_text() if (R/'index.html').exists() else ''
-if h:
-    h=re.sub(r'url\((fontes/[^)]+)\)',lambda k:f"url(data:font/woff2;base64,{b64(R/k[1])})",h)
-    rad={p.stem:'data:image/webp;base64,'+b64(p) for p in sorted((R/'radars').glob('*.webp'))}
-    h=h.replace('<script src="dados.js"></script>','<script>'+js+'window.RADARES='+json.dumps(rad)+'</script>')
-    (R/'granadas-cs2.html').write_text(h)
+h=(R/'index.html').read_text()
+# muda o endereço dos scripts quando o conteúdo muda, pra ninguém ficar com versão velha
+h=re.sub(r'src="(\w+\.js)(\?v=\w+)?"',lambda k:f'src="{k[1]}?v={hashlib.sha1((R/k[1]).read_bytes()).hexdigest()[:8]}"',h)
+(R/'index.html').write_text(h)
 for m in NM: print(NM[m],len(out[m]),'granadas,',sum(x['e'] for x in out[m]),'essenciais,',len(tat[m]),'táticas')

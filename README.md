@@ -1,11 +1,15 @@
-# cs2-companion
+# CS2 Companion
 
-Granadas e táticas de CS2 para usar no tablet.
+Granadas, táticas e sala do time pra CS2, no tablet e no celular: https://sgjt671-cell.github.io/cs2-companion/
 
-- `granadas-cs2.html`: o site inteiro num arquivo só. Precisa de internet pros vídeos.
-- `index.html` + `dados.js` + `radars/` + `fontes/`: a mesma coisa em partes, pra hospedar.
+- `index.html`: página e estilo. `app.js`: granadas e táticas. `sala.js`: hub, sala, treino e estatísticas.
+- `config.js`: dados do Firebase. Com `null`, a sala só funciona com o time de exemplo.
+- `regras-firebase.json`: regras de acesso. Cole em Realtime Database > Regras.
+- `dados.js`: gerado por `python3 tools/montar.py <pasta com cs2-lineups e CS2-annotations clonados>`.
 - `tools/taticas.py`: táticas e calls. `tools/traducao.py`: nomes das posições. `tools/vertigo.py`: Vertigo.
-- Depois de editar: `python3 tools/montar.py <pasta com cs2-lineups e CS2-annotations clonados>`.
+
+Rode o `montar.py` antes de subir qualquer mudança: ele também atualiza a versão dos scripts no `index.html`.
 
 Créditos: vídeos e fotos do CSNADES.gg e do Smokes.fyi (tocam de lá, nada é copiado); posições de
-AlekMalakhov/cs2-lineups e ReneRebsdorf/CS2-annotations (MIT); radares da Valve; fonte Barlow (OFL).
+AlekMalakhov/cs2-lineups e ReneRebsdorf/CS2-annotations (MIT); radares da Valve; fonte Barlow (OFL);
+Firebase JS SDK em `lib/` (Apache 2.0).
