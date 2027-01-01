@@ -7,10 +7,21 @@
           "$u": {
             ".write": "auth != null && $c.matches(/^[A-HJ-NP-Z2-9]{6}$/) && (auth.uid == $u || (!newData.exists() && auth.uid == root.child('salas/' + $c + '/igl').val()))",
             ".validate": "newData.hasChildren(['nome', 'on'])",
-            "nome": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16" },
-            "on": { ".validate": "newData.isBoolean()" },
-            "ts": { ".validate": "newData.isNumber()" },
-            "$x": { ".validate": false }
+            "nome": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            },
+            "on": {
+              ".validate": "newData.isBoolean()"
+            },
+            "ts": {
+              ".validate": "newData.isNumber()"
+            },
+            "cor": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4"
+            },
+            "$x": {
+              ".validate": false
+            }
           }
         },
         "igl": {
@@ -19,34 +30,112 @@
         "round": {
           ".write": "auth != null && auth.uid == root.child('salas/' + $c + '/igl').val()",
           ".validate": "newData.hasChildren(['n', 'mapa', 'lado', 'tat'])",
-          "n": { ".validate": "newData.isNumber()" },
-          "mapa": { ".validate": "newData.isString() && newData.val().length <= 12" },
-          "lado": { ".validate": "newData.val() == 't' || newData.val() == 'ct'" },
-          "tat": { ".validate": "newData.isString() && newData.val().length <= 60" },
-          "f": { "$k": { ".validate": "$k.matches(/^f[0-4]$/) && newData.isString() && newData.val().length <= 128" } },
-          "b": { ".validate": "newData.isBoolean()" },
-          "$x": { ".validate": false }
+          "n": {
+            ".validate": "newData.isNumber()"
+          },
+          "mapa": {
+            ".validate": "newData.isString() && newData.val().length <= 12"
+          },
+          "lado": {
+            ".validate": "newData.val() == 't' || newData.val() == 'ct'"
+          },
+          "tat": {
+            ".validate": "newData.isString() && newData.val().length <= 60"
+          },
+          "f": {
+            "$k": {
+              ".validate": "$k.matches(/^f[0-4]$/) && newData.isString() && newData.val().length <= 128"
+            }
+          },
+          "b": {
+            ".validate": "newData.isBoolean()"
+          },
+          "x": {
+            ".validate": "newData.isBoolean()"
+          },
+          "t": {
+            ".validate": "newData.isString() && newData.val().length <= 4000"
+          },
+          "$x": {
+            ".validate": false
+          }
         },
         "escala": {
           ".write": "auth != null && auth.uid == root.child('salas/' + $c + '/igl').val()",
-          "$k": { ".validate": "$k.matches(/^f[0-4]$/) && newData.isString() && newData.val().length <= 128" }
+          "$k": {
+            ".validate": "$k.matches(/^f[0-4]$/) && newData.isString() && newData.val().length <= 128"
+          }
         },
         "ok": {
-          "$u": { ".write": "auth != null && auth.uid == $u", ".validate": "newData.isNumber()" }
+          "$u": {
+            ".write": "auth != null && auth.uid == $u",
+            ".validate": "newData.isNumber()"
+          }
         },
         "hist": {
           "$r": {
             ".write": "auth != null && auth.uid == root.child('salas/' + $c + '/igl').val()",
             ".validate": "$r.matches(/^r[0-9]{1,6}$/) && newData.hasChildren(['mapa', 'lado', 'tat', 'g', 'ts'])",
-            "mapa": { ".validate": "newData.isString() && newData.val().length <= 12" },
-            "lado": { ".validate": "newData.val() == 't' || newData.val() == 'ct'" },
-            "tat": { ".validate": "newData.isString() && newData.val().length <= 60" },
-            "g": { ".validate": "newData.isBoolean()" },
-            "ts": { ".validate": "newData.isNumber()" },
-            "$x": { ".validate": false }
+            "mapa": {
+              ".validate": "newData.isString() && newData.val().length <= 12"
+            },
+            "lado": {
+              ".validate": "newData.val() == 't' || newData.val() == 'ct'"
+            },
+            "tat": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "g": {
+              ".validate": "newData.isBoolean()"
+            },
+            "ts": {
+              ".validate": "newData.isNumber()"
+            },
+            "nome": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
+            "$x": {
+              ".validate": false
+            }
           }
         },
-        "$x": { ".validate": false }
+        "jogo": {
+          ".write": "auth != null && auth.uid == root.child('salas/' + $c + '/igl').val()",
+          ".validate": "newData.hasChildren(['mapa', 'n', 'ts'])",
+          "mapa": {
+            ".validate": "newData.isString() && newData.val().length <= 12"
+          },
+          "n": {
+            ".validate": "newData.isNumber()"
+          },
+          "ts": {
+            ".validate": "newData.isNumber()"
+          },
+          "$x": {
+            ".validate": false
+          }
+        },
+        "$x": {
+          ".validate": false
+        }
+      }
+    },
+    "livros": {
+      "$k": {
+        ".read": "auth != null && $k.matches(/^[A-Za-z0-9]{20}$/)",
+        ".write": "auth != null && $k.matches(/^[A-Za-z0-9]{20}$/)",
+        "$id": {
+          ".validate": "$id.matches(/^m-[a-z0-9]{8}$/) && newData.hasChildren(['j', 'ts'])",
+          "j": {
+            ".validate": "newData.isString() && newData.val().length <= 4000"
+          },
+          "ts": {
+            ".validate": "newData.isNumber()"
+          },
+          "$x": {
+            ".validate": false
+          }
+        }
       }
     }
   }

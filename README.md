@@ -5,6 +5,7 @@ Granadas, táticas e sala do time pra CS2, no tablet e no celular: https://sgjt6
 - `index.html`: página e estilo. `app.js`: granadas e táticas. `sala.js`: hub, sala, treino e estatísticas.
 - `config.js`: dados do Firebase. Com `null`, a sala só funciona com o time de exemplo.
 - `regras-firebase.json`: regras de acesso. Cole em Realtime Database > Regras.
+- Táticas criadas no site ficam no aparelho e em `livros/<chave secreta>` no banco. O round leva uma cópia da tática.
 - `dados.js`: gerado por `python3 tools/montar.py <pasta com cs2-lineups e CS2-annotations clonados>`.
 - `tools/taticas.py`: táticas e calls. `tools/traducao.py`: nomes das posições. `tools/vertigo.py`: Vertigo.
 

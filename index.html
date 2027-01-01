@@ -9,6 +9,8 @@
 @font-face{font-family:B;font-weight:600;src:url(fontes/barlow-latin-600-normal.woff2)}
 :root{color-scheme:dark;--bg:#1b2023;--p:#252c30;--p2:#323b40;--ink:#eef2f3;--mut:#a5b1b6;--ac:#e3b04b;--tr:#e8b04a;--ct:#74b4ea;
 --smoke:#cfd8dc;--flash:#ffe27a;--molotov:#ff8a5c;--he:#8fd18a}
+/* Com a partida definida, o site inteiro puxa pra cor do mapa */
+@supports(color:color-mix(in oklab,red,blue)){:root:has(.fixo){--bg:color-mix(in oklab,var(--ac) 10%,#14191c);--p:color-mix(in oklab,var(--ac) 15%,#1e2529);--p2:color-mix(in oklab,var(--ac) 23%,#2a3338)}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 B,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -82,21 +84,57 @@ body.app #pag,body.app #rod,body:not(.app) nav,body:not(.app) .bar,body:not(.app
 .forte{background:var(--ac);color:#14181a;font-size:18px;min-height:54px}.forte:disabled{background:var(--p2);color:var(--mut);cursor:default}
 .cx button:not(.forte):not([aria-pressed=true]),.topo button,#rod button:not(.forte):not(.g):not(.p),.quem button:not([aria-pressed=true]){background:var(--p2)}
 .duas{display:grid;gap:12px}
-.cod{font:600 44px/1 BC,sans-serif;color:var(--ac);letter-spacing:.04em}
-.gente{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.gente div{text-align:center;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
-.gente i{display:grid;place-items:center;height:54px;border-radius:12px;background:var(--p2);font:600 24px BC,sans-serif;margin-bottom:5px}
-.gente .igl i{background:var(--ac);color:#14181a}.gente .off{opacity:.5}.gente .vaga i{background:none;border:2px dashed #55626a;color:var(--mut)}
+.cod{color:var(--ac);letter-spacing:.04em}
+.col{display:grid;gap:12px;align-content:start}
+.gente{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.gente div{background:var(--c);color:#14181a;border-radius:10px;padding:10px 4px 8px;text-align:center;font-size:14px;line-height:1.2;overflow-wrap:anywhere;min-height:104px;display:flex;flex-direction:column;justify-content:flex-end}
+.gente i{font:600 44px/1 BC,sans-serif;margin:auto}.gente b,.gente span{display:block}
+.gente .off{background:none;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.gente .vaga{background:none;box-shadow:none;border:2px dashed var(--p2);color:var(--mut)}.gente .vaga b{font-weight:400}
+.cores{display:flex;gap:8px}.cx .cores button,#cfg .cores button{flex:1;min-height:48px;background:var(--c)!important;position:relative}
+.cores button[aria-pressed=true]{box-shadow:0 0 0 3px var(--p),0 0 0 6px var(--ink)}
+.cores button:disabled{opacity:.3;cursor:default}.cores button:disabled::after{content:'';position:absolute;inset:0;background:linear-gradient(to top right,#0000 47%,#14181a 47% 53%,#0000 53%)}
+.ent .eu{background:var(--c);color:#14181a;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:14px}
+.eu i{font:600 76px/.9 BC,sans-serif}.eu b{font:600 34px/1 BC,sans-serif;overflow-wrap:anywhere}
+.campo{display:grid;gap:6px;color:var(--mut)}
+textarea{font:16px/1.35 B,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--p2);border-radius:8px;padding:10px 12px;resize:vertical;width:100%}
+.cx input{background:var(--bg)}textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}::placeholder{color:var(--mut);opacity:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{color:var(--ink)}#pega .chips button{background:var(--p)}.chips button[aria-pressed=true],#pega .chips button[aria-pressed=true]{background:var(--ink);color:#14181a}
+.ld button{color:var(--ink)}.ld button:first-child[aria-pressed=true]{background:var(--tr);color:#14181a}.ld button:last-child[aria-pressed=true]{background:var(--ct);color:#14181a}
+#pega{width:min(860px,96vw)}.rola{overflow-y:auto;flex:1;min-height:0;display:grid;gap:6px;align-content:start;overscroll-behavior:contain}
+.par{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.nova{flex:none;min-height:52px;background:none;box-shadow:inset 0 0 0 2px var(--p2)}.minha{font-size:14px;color:var(--ac)}
+.bol{width:34px;height:34px;border-radius:8px;background:var(--c);color:#14181a;display:grid;place-items:center;font:600 21px BC,sans-serif;flex:none}.bol.vz{background:none;border:2px dashed var(--p2)}
+.cheio{background:var(--ac);color:#14181a;border-radius:12px;padding:16px;display:grid;gap:8px}.cheio .pbar{background:#0003}.cheio .pbar i{background:#14181a}
+/* Partida: nome do mapa, placar e sequência */
+.hero{background:var(--ac);color:#14181a;border-radius:16px;position:relative;overflow:hidden;padding:18px 20px;min-height:212px;display:flex;flex-direction:column}
+.hero>*{position:relative}.hero h1{font-size:58px;line-height:.9}.hero p{font-weight:600}
+.hero img{position:absolute;max-width:none;right:0;top:0;height:100%;width:46%;object-fit:cover;filter:brightness(.42);clip-path:inset(0 0 0 6px)}.hero>*{max-width:54%}
+.pla{font:600 76px/.95 BC,sans-serif;margin-top:auto;font-variant-numeric:tabular-nums}.pla small{font-size:.5em;margin:0 .22em;vertical-align:.18em}
+.seq{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.seq i{width:16px;height:16px;border-radius:3px;box-shadow:inset 0 0 0 2.5px #14181a}.seq i.g{background:#14181a}
+body.fixo #pag{background:linear-gradient(color-mix(in srgb,var(--bg) 91%,#0000) 0 0),var(--rad) 50% 40%/auto 150% no-repeat}
+.fixo #mapas h2{background:var(--ac);color:#14181a;font-size:26px;border-radius:8px;padding:12px 20px;flex:1}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tiles button{height:132px;border-radius:12px;padding:14px;text-align:left;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font-weight:400}
-.tiles b{font:600 26px/1.05 BC,sans-serif;position:relative}.tiles span{position:relative}.tiles img{position:absolute;width:210px;right:-40px;top:-46px;opacity:.55}
+.tiles button{min-height:158px;border-radius:12px;padding:14px;text-align:left;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;font-weight:400}
+.tiles b{font:600 26px/1.05 BC,sans-serif}.tiles span{color:var(--mut);font-size:15px;line-height:1.25}.tiles strong{font:600 52px/1 BC,sans-serif;color:var(--ac);margin-bottom:auto}.tiles small{font-size:.5em}.tiles .pbar{margin:6px 0 8px;flex:none;height:8px}
+.tg b,.tg span{position:relative}.mini{position:absolute;inset:-6px -6px 50px;pointer-events:none}.mini .radar{position:static;background:none}.mini .radar svg{pointer-events:none}.mini line{display:none}
+/* Aviso de tela cheia quando chega tática, mapa ou resultado */
+#mom{position:fixed;inset:0;z-index:30;background:var(--mc);color:#14181a;display:flex;align-items:center;padding:6vw;overflow:hidden;animation:mom 1.9s cubic-bezier(.7,0,.2,1) both}
+#mom div{position:relative;animation:momt 1.9s cubic-bezier(.2,.8,.2,1) both}#mom p{margin:0;font-weight:600;font-size:clamp(20px,3.4vw,34px)}
+#mom b{display:block;font:600 clamp(72px,19vw,220px)/.88 BC,sans-serif;overflow-wrap:anywhere}#mom strong{display:block;font:600 clamp(48px,9vw,110px)/1.1 BC,sans-serif}
+#mom img{position:absolute;right:-12%;top:50%;height:140%;transform:translateY(-50%);filter:brightness(.42);opacity:.22}
+@keyframes mom{0%{clip-path:inset(0 100% 0 0)}16%,84%{clip-path:inset(0)}to{clip-path:inset(0 0 0 100%)}}
+@keyframes momt{0%{transform:translateX(-14vw)}26%,80%{transform:none}to{transform:translateX(10vw)}}
+@keyframes some{0%{opacity:0}10%,88%{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#mom{animation:some 1.9s linear both}#mom div{animation:none}}
 .mapoes{display:grid;gap:8px}
 .mapoes button{height:96px;border-radius:14px;position:relative;overflow:hidden;text-align:left;padding:0 18px;color:#14181a;background:var(--c)}
 .mapoes b{font:600 36px/1 BC,sans-serif;display:block;position:relative}.mapoes span{position:relative}
 .mapoes img{position:absolute;right:0;top:50%;height:210%;transform:translateY(-50%);filter:brightness(.45);clip-path:inset(0 0 0 6px)}
-.voce{background:var(--ac);color:#14181a;border-radius:12px;padding:16px;font-weight:600;font-size:18px}.voce h1{font-size:54px}
-.voce.pb{background:#ff8a5c}
+.voce{background:var(--c,var(--ac));color:#14181a;border-radius:12px;padding:16px;font-weight:600;font-size:18px}.voce h1{font-size:54px}
+.voce.pb{background:var(--ink);margin-bottom:12px}.voce.pb h1{font-size:38px}
 button.voce{text-align:left;display:block;width:100%}
-.quem{display:flex;gap:6px;flex-wrap:wrap}.quem button{flex:1 1 60px;max-height:44px;padding:0 8px;overflow-wrap:anywhere}.quem button[aria-pressed=true],.seg2 button[aria-pressed=true],.gtab button[aria-pressed=true]{background:var(--ink);color:#14181a}
+.quem{display:flex;gap:6px;flex-wrap:wrap}.quem button{flex:1 1 60px;max-height:44px;padding:0 8px;overflow-wrap:anywhere}.quem button[aria-pressed=true]{background:var(--c);color:#14181a}.seg2 button[aria-pressed=true],.gtab button[aria-pressed=true]{background:var(--ink);color:#14181a}
 .fx{background:var(--p);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}.fx .quem{margin-top:auto}.fx h3{font-size:22px}.fx .gr{margin:0}
 .seg2{display:flex;gap:6px}.seg2 button{flex:1}
 .ln{display:flex;gap:10px;align-items:center;padding:9px 0}.ln+.ln{border-top:1px solid var(--p2)}.ln b{flex:1}.ln b small{font-weight:400;font-size:15px;color:var(--mut)}
@@ -108,8 +146,8 @@ button.voce{text-align:left;display:block;width:100%}
 #rod{display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#12171a;max-width:none}#rod:empty{display:none}
 #rod button{flex:1;min-height:54px;font-size:17px}#rod .g{background:#8fd18a;color:#14181a}#rod .p{background:#ff8a5c;color:#14181a}
 .pg .midia{aspect-ratio:16/9;min-height:0;flex:none}.pg .radar{aspect-ratio:16/10;min-height:0}
-#aviso{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#14181a;border-radius:10px;padding:12px 18px;font-weight:600;z-index:20;max-width:90vw;text-align:center}
-@media(min-width:900px){.pg{padding:20px 24px}.duas{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.mapoes{grid-template-columns:repeat(2,minmax(0,1fr))}.mapoes button{height:150px}.tiles button{height:max(170px,31vh)}.gente i{height:72px}.fxs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#aviso{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#14181a;border-radius:10px;padding:12px 18px;font-weight:600;z-index:20;width:max-content;max-width:90vw;text-align:center}
+@media(min-width:900px){.pg{padding:20px 24px}.duas{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.mapoes{grid-template-columns:repeat(2,minmax(0,1fr))}.mapoes button{height:150px}.hero{min-height:250px;padding:22px 26px}.hero h1{font-size:92px}.pla{font-size:104px}.hero img{width:54%;object-fit:cover}.tiles button{min-height:176px}.gente div{min-height:118px}.fxs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .duas.rd{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.lst2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fxs{display:grid;gap:12px}
 /* Celular (em pé ou deitado): a lista ocupa a tela e a granada abre por cima */
@@ -141,7 +179,7 @@ button.voce{text-align:left;display:block;width:100%}
 @media(max-width:700px) and (orientation:portrait){
  .midia.grande{aspect-ratio:auto;inset:0 auto auto 0;margin:0;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}}
 @media(max-height:480px) and (orientation:landscape){
- #mapas button{min-height:38px}.bar{display:flex;overflow-x:auto}.bar .seg{overflow:visible}#acoes button{min-height:40px}
+ #mapas button{min-height:38px}.fixo #mapas h2{padding:6px 16px}.bar{display:flex;overflow-x:auto}.bar .seg{overflow:visible}#acoes button{min-height:40px}
  #lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .radar{aspect-ratio:auto;height:92vh}
  #dlg[open]{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-content:start}#dlg .cab,#dlg .av{grid-column:1/3}
@@ -157,9 +195,12 @@ button.voce{text-align:left;display:block;width:100%}
 <div class="seg push" id="vista"><button data-v="v">Vídeo</button><button data-v="r">Radar</button></div></div>
 <main><div id="lista"></div><div id="det"></div></main>
 <dialog id="tdlg"></dialog>
+<dialog id="pega"></dialog>
 <dialog id="dlg"></dialog>
 <dialog id="cfg"><div class="cab"><div><h2>Ajustes</h2></div><button data-fecha>Fechar</button></div>
-<h3>Seu nome</h3><p style="margin:0;color:var(--mut)">É como o time vê você na sala.</p><input id="meunome" maxlength="16" autocomplete="off" aria-label="Seu nome">
+<h3>Seu nome e cor</h3><p style="margin:0;color:var(--mut)">É como o time vê você na sala. A cor também.</p><input id="meunome" maxlength="16" autocomplete="off" aria-label="Seu nome">
+<div id="mincor"></div><div class="linha"><button id="som" data-s="som"></button></div>
+<h3>Minhas táticas</h3><p id="txlivro" style="margin:0;color:var(--mut)"></p><div class="linha" id="lklivro"><button data-s="livro">Copiar link das minhas táticas</button></div>
 <h3>Nomes por função</h3><p style="margin:0;color:var(--mut)">Pra usar as táticas sem sala: o nome aparece no lugar da função.</p><div id="nomes" style="display:grid;gap:8px"></div>
 <h3>Servidor de treino</h3><p style="margin:0;color:var(--mut)">Abra um jogo privado no CS2 e cole no console. Depois cole a posição que aparece em cada granada.</p>
 <pre id="treino">sv_cheats 1; bot_kick; mp_warmup_end; mp_freezetime 0; mp_roundtime 60; mp_roundtime_defuse 60; mp_buy_anywhere 1; mp_buytime 9999; mp_maxmoney 65535; mp_startmoney 65535; ammo_grenade_limit_total 5; sv_infinite_ammo 1; sv_grenade_trajectory_prac_pipreview 1; mp_restartgame 1</pre>
@@ -167,6 +208,6 @@ button.voce{text-align:left;display:block;width:100%}
 <h3>De onde vêm os dados</h3><p style="margin:0;color:var(--mut);font-size:14px">Vídeos e fotos são do CSNADES.gg e do Smokes.fyi e tocam direto de lá. Posições: projeto cs2-lineups (AlekMalakhov) e CS2-annotations (Rene Rebsdorf, licença MIT). Radares: Counter-Strike 2, da Valve. Projeto pessoal, sem ligação com a Valve.</p></dialog>
 <script src="dados.js?v=c43e7e3e"></script>
 <script src="config.js?v=69fe6f5b"></script>
-<script src="app.js?v=d06e835d"></script>
-<script src="sala.js?v=94733bb7"></script>
+<script src="app.js?v=c65e2faa"></script>
+<script src="sala.js?v=adc0b5a9"></script>
 </body></html>

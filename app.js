@@ -7,7 +7,7 @@ const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem('cs2-'+k))??d}catch
 for(const [m,x] of Object.entries(D))for(const g of x.g)g.m=m;
 let S={mapa:'mirage',modo:'g',lado:'t',area:'',tipo:'',qtd:'e',vista:'v',...ler('estado',{})};
 if(!D[S.mapa])S.mapa='mirage';
-let fav=new Set(ler('fav',[])),sei=new Set(ler('sei',[])),nomes=ler('nomes',['','','','','']),sel=null,tsel=0,lento=false;
+let fav=new Set(ler('fav',[])),sei=new Set(ler('sei',[])),nomes=ler('nomes',['','','','','']),sel=null,tsel='',lento=false;
 const FONE=matchMedia('(max-width:700px),(max-height:480px)');
 const M=()=>D[S.mapa],ch=g=>g.m+'/'+g.id,ach=(id,m=S.mapa)=>D[m].g.find(g=>g.id===id);
 const bts=(el,itens,v)=>{el.innerHTML=itens.map(([k,n])=>`<button data-v="${esc(k)}" aria-pressed="${k===v}">${esc(n)}</button>`).join('')};
@@ -37,18 +37,18 @@ function ligar(cx,g){cx._g=g;const v=cx.querySelector('video');if(!v)return;v.mu
  v.addEventListener('error',falha);const u=v.querySelector('source:last-of-type');u&&u.addEventListener('error',falha);
  v.addEventListener('loadeddata',()=>{msg.hidden=true;v.playbackRate=lento?.5:1})}
 function tatica(t,fechar){return `<div class="cab"><div><h2>${esc(t.n)}</h2><p>${esc(t.k)} · ${t.s==='t'?'TR':'CT'}${t.pro?` · parecida com a da ${esc(t.pro)}`:''}</p></div>${fechar?'<button data-fecha>Fechar</button>':''}</div>
- ${typeof souIGL==='function'&&souIGL()?`<button class="forte" data-usar="${esc(t.id)}">Usar neste round</button>`:''}
+ <div class="linha">${podeUsar()?`<button class="forte" data-usar="${esc(t.id)}">Usar neste round</button>`:''}${t.meu?`<button data-s="editar" data-id="${esc(t.id)}">Editar</button><button data-s="apagar" data-id="${esc(t.id)}">Apagar</button>`:`<button data-s="copiar" data-id="${esc(t.id)}">Copiar e ajustar</button>`}</div>
  <div class="call">“${esc(t.call)}”</div>
- ${t.f.map((f,k)=>`<div class="fn"><h3>${esc(nomes[k]||FUN[k])}${nomes[k]?`<small>${FUN[k]}</small>`:''}</h3><div><p>${esc(f.x)}</p>${f.g.length?`<div class="gr">${f.g.map(id=>{const g=ach(id);return `<button data-abre="${esc(id)}" data-m="${S.mapa}" style="--c:var(--${g.t})"><i></i>${esc(EF[g.t])} ${esc(g.alvo)}</button>`}).join('')}</div>`:''}</div></div>`).join('')}
- <div class="tat"><b>Plano B:</b> ${esc(t.b)}</div>`}
+ ${t.f.map((f,k)=>`<div class="fn"><h3>${esc(nomes[k]||FUN[k])}${nomes[k]?`<small>${FUN[k]}</small>`:''}</h3><div><p>${esc(f.x)||SEMTXT}</p>${f.g.length?`<div class="gr">${f.g.map(id=>{const g=ach(id);return `<button data-abre="${esc(id)}" data-m="${S.mapa}" style="--c:var(--${g.t})"><i></i>${esc(EF[g.t])} ${esc(g.alvo)}</button>`}).join('')}</div>`:''}</div></div>`).join('')}
+ ${t.b?`<div class="tat"><b>Plano B:</b> ${esc(t.b)}</div>`:''}`}
 function desenha(){
  gravar('estado',S);const m=M();document.body.dataset.vista=S.modo==='g'?S.vista:'';document.documentElement.style.setProperty('--ac',m.cor);
- $('#mapas').innerHTML=Object.entries(D).map(([k,x])=>`<button data-v="${k}" aria-pressed="${k===S.mapa}">${x.nome}</button>`).join('');
+ $('#mapas').innerHTML=mapaFixo()?`<h2>${m.nome}</h2>`:Object.entries(D).map(([k,x])=>`<button data-v="${k}" aria-pressed="${k===S.mapa}">${x.nome}</button>`).join('');
  for(const k of['modo','lado','vista'])document.querySelectorAll(`#${k} button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[k]));
  const G=S.modo==='g';for(const k of['area','tipo','qtd','vista'])$('#'+k).hidden=!G;
- if(!G){const l=m.t.map((t,i)=>[t,i]).filter(([t])=>t.s===S.lado);if(!l.some(([,i])=>i===tsel))tsel=l[0][1];
-  $('#lista').innerHTML=l.map(([t,i])=>`<button class="it" data-t="${i}" aria-pressed="${i===tsel}" style="--c:var(--ac)"><i></i><span><b>${esc(t.n)}</b><small>${esc(t.k)}</small></span><span></span></button>`).join('');
-  $('#det').innerHTML=FONE.matches?'':tatica(m.t[tsel]);return}
+ if(!G){const l=tatsDe(S.mapa).filter(t=>t.s===S.lado);if(!l.some(t=>t.id===tsel))tsel=l[0].id;
+  $('#lista').innerHTML='<button class="nova" data-s="nova">Criar tática</button>'+l.map(t=>`<button class="it" data-t="${esc(t.id)}" aria-pressed="${t.id===tsel}" style="--c:var(--ac)"><i></i><span><b>${esc(t.n)}</b><small>${esc(t.k)}</small></span>${t.meu?'<span class="minha">Minha</span>':'<span></span>'}</button>`).join('');
+  $('#det').innerHTML=FONE.matches?'':tatica(tat(S.mapa,tsel));return}
  const ar=[...new Set(m.g.filter(g=>g.s===S.lado||g.s==='both').map(g=>g.a))],od=['A','Meio','B','Fora','Rampa'].filter(a=>ar.includes(a));
  if(S.area&&!od.includes(S.area))S.area='';
  bts($('#area'),[['','Tudo'],...od.map(a=>[a,a])],S.area);
@@ -70,10 +70,10 @@ document.addEventListener('click',e=>{
  const pai=b.parentElement?.id;
  if(pai==='modo'){location.hash=d.v==='t'?'taticas':'granadas';return}
  if(['lado','area','tipo','qtd','vista'].includes(pai)){S[pai]=d.v;desenha();if(pai!=='vista')$('#lista').scrollTop=0;return}
- if(pai==='mapas'){S.mapa=d.v;S.area='';sel=null;tsel=-1;desenha();$('#lista').scrollTop=0;return}
+ if(pai==='mapas'){S.mapa=d.v;S.area='';sel=null;tsel='';desenha();$('#lista').scrollTop=0;return}
  if(d.g){if(b.matches('.pt')){if(!b.closest('dialog')&&S.vista==='r')abre(d.g);return}
   sel=ach(d.g);const y=$('#lista').scrollTop;if(S.vista==='r'||FONE.matches){abre(d.g);return}desenha();$('#lista').scrollTop=y;if(innerWidth<=820||innerHeight>innerWidth)$('#det').scrollIntoView();return}
- if(d.t){tsel=+d.t;if(FONE.matches){const x=$('#tdlg');x.innerHTML=tatica(M().t[tsel],1);x.showModal();x.scrollTop=0;return}
+ if(d.t){tsel=d.t;if(FONE.matches){const x=$('#tdlg');x.innerHTML=tatica(tat(S.mapa,tsel),1);x.showModal();x.scrollTop=0;return}
   const y=$('#lista').scrollTop;desenha();$('#lista').scrollTop=y;$('#det').scrollTop=0;return}
  if('completo' in d){S.qtd='t';desenha();return}
  if(d.abre)return abre(d.abre,d.m);
@@ -93,7 +93,7 @@ const marcaSei=k=>{sei.has(k)?sei.delete(k):sei.add(k);gravar('sei',[...sei]);re
 // Em tela cheia, tocar de novo no vídeo volta pra ficha
 const amplia=m=>m.classList.toggle('grande');
 function mostraFoto(cx,on){const f=cx.querySelector('.foto');if(!f)return;const g=cx._g;if(on&&!f.src)f.src=g.f;f.hidden=!on;cx.querySelector('[data-act=foto]').setAttribute('aria-pressed',on);cx.querySelector('video').style.visibility=on?'hidden':''}
-$('#abrecfg').onclick=()=>{$('#meunome').value=ler('nome','');$('#nomes').innerHTML=FUN.map((f,i)=>`<label for="n${i}">${f}<input id="n${i}" value="${esc(nomes[i])}" maxlength="16" autocomplete="off"></label>`).join('');$('#cfg').showModal()};
+$('#abrecfg').onclick=()=>{$('#meunome').value=ler('nome','');pintaAjustes();$('#nomes').innerHTML=FUN.map((f,i)=>`<label for="n${i}">${f}<input id="n${i}" value="${esc(nomes[i])}" maxlength="16" autocomplete="off"></label>`).join('');$('#cfg').showModal()};
 $('#nomes').addEventListener('input',e=>{nomes[+e.target.id[1]]=e.target.value.trim();gravar('nomes',nomes)});
 $('#meunome').addEventListener('change',e=>mudaNome(e.target.value));
 $('#cfg').addEventListener('close',()=>{if(S.modo==='t')desenha()});
